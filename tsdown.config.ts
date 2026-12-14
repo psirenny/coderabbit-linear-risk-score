@@ -13,6 +13,9 @@ export default defineConfig({
   hash: false,
   outDir: "dist",
   outExtensions: () => ({ js: ".js" }),
+  // The Markdown parser’s table of HTML entities includes invisible spaces, such as the one &NegativeThinSpace; stands
+  // for. Renovate warns about invisible characters in every file it commits, so the bundles escape anything non-ASCII.
+  outputOptions: { charset: "ascii" },
   platform: "node",
   target: "node24",
 });
