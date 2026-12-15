@@ -222,6 +222,7 @@ describe(extractCodeRabbitMergeRisk, () => {
 
     it("Returns null without a Merge Risk section", () => {
       const actual = extractCodeRabbitMergeRisk(`**Merge Risk:** **🔴 High**\n${mergeRiskCoverageText}`);
+
       expect(actual).toBeNull();
     });
   });
@@ -350,6 +351,7 @@ describe(convertToLinearRiskScore, () => {
 describe("linearRiskScoreLevelSchema", () => {
   it("Tolerates variations in Linear Risk Score levels", () => {
     const actual = ["very-high", "Very High", "very_high"].map((level) => linearRiskScoreLevelSchema.parse(level));
+
     expect(actual).toStrictEqual([4, 4, 4]);
   });
 });
@@ -677,6 +679,7 @@ describe("GitHub", () => {
 
       await fetch(await webhookRequest({ url: new URL("/api/github/webhooks", await worker.ready) }));
       const actual = await otherComments();
+
       expect(actual).toStrictEqual([{ body: createLinearRiskScoreComment(1), login: "risk-score[bot]" }]);
     });
   });
