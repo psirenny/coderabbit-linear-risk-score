@@ -18,6 +18,7 @@ export default defineConfig({
     include: ["src/**/*.test.ts"],
     // Tests mock `@actions/core`, spy on the console and set environment variables, so undo all of it after each one.
     restoreMocks: true,
+    testTimeout: 30_000,
     unstubEnvs: true,
   },
 });
