@@ -37,10 +37,10 @@ jobs:
       - name: Changesets — Open or update a Release pull request
         uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
-          commit-message: Release 🚀
+          commit-message: Release
           # The action ignores a `GITHUB_TOKEN` environment variable, so the psirenny Bot token has
           # to be passed explicitly. A push made with the default `GITHUB_TOKEN` doesn’t trigger
           # other workflows, so the Release pull request would never run CI.
           github-token: ${{ steps.release-bot-token.outputs.token }}
-          pr-title: Release 🚀
+          pr-title: Release
           version-script: pnpm run version
