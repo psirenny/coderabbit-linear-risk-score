@@ -40999,6 +40999,7 @@ function _instanceof(cls, params = {}) {
 	return inst;
 }
 // src/index.ts
+/** The Linear Risk Score level for each CodeRabbit Merge Risk level unless it’s set otherwise, as in action.yaml. */
 const defaultLinearRiskScoreLevels = {
 	Critical: 4,
 	High: 3,
@@ -41066,6 +41067,7 @@ const extractCodeRabbitMergeRisk = (commentBody) => {
 		level: knownLevel.data
 	};
 };
+/** Convert a CodeRabbit Merge Risk to a Linear Risk Score. */
 const convertToLinearRiskScore = (mergeRisk, levels) => ({
 	explanations: split(mergeRisk.explanation).filter((node) => node.type === "Sentence").map((sentence) => cliTruncate(sentence.raw, 200, { position: "middle" })).slice(0, 8),
 	level: levels[mergeRisk.level],

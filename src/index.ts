@@ -15,6 +15,7 @@ import { z } from "zod";
 
 /** CodeRabbit’s rating for how risky it is to merge a pull request as it currently stands. */
 export type CodeRabbitMergeRisk = {
+  /** An explanation of the risk. */
   readonly explanation: string;
   /** The full Git SHA of the commit covered by the risk. */
   readonly gitCommitSha: string;
@@ -39,6 +40,7 @@ export type CodeRabbitMergeRiskLevelToLinearRiskScoreLevel = Readonly<
   Record<CodeRabbitMergeRisk["level"], LinearRiskScore["level"]>
 >;
 
+/** The Linear Risk Score level for each CodeRabbit Merge Risk level unless it’s set otherwise, as in action.yaml. */
 export const defaultLinearRiskScoreLevels: CodeRabbitMergeRiskLevelToLinearRiskScoreLevel = {
   Critical: 4,
   High: 3,
@@ -129,6 +131,7 @@ export const extractCodeRabbitMergeRisk = (commentBody: string): CodeRabbitMerge
   };
 };
 
+/** Convert a CodeRabbit Merge Risk to a Linear Risk Score. */
 export const convertToLinearRiskScore = (
   mergeRisk: CodeRabbitMergeRisk,
   levels: CodeRabbitMergeRiskLevelToLinearRiskScoreLevel,
