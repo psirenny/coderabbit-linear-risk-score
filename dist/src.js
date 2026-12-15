@@ -21483,7 +21483,7 @@ async function verifyWithFallback(secret, payload, signature, additionalSecrets)
 	}
 	return false;
 }
-// node_modules/.pnpm/@octokit+webhooks@14.3.0/node_modules/@octokit/webhooks/dist-bundle/index.js
+// node_modules/.pnpm/@octokit+webhooks@14.4.0/node_modules/@octokit/webhooks/dist-bundle/index.js
 var createLogger = (logger = {}) => {
 	if (typeof logger.debug !== "function") logger.debug = () => {};
 	if (typeof logger.info !== "function") logger.info = () => {};
@@ -21940,12 +21940,12 @@ function createEventHandler(options) {
 		receive: receiverHandle.bind(null, state)
 	};
 }
-async function verifyAndReceive(state, event) {
-	if (!await verifyWithFallback(state.secret, event.payload, event.signature, state.additionalSecrets).catch(() => false)) {
+async function verifyAndParse(secret, event, additionalSecrets) {
+	if (!await verifyWithFallback(secret, event.payload, event.signature, additionalSecrets).catch(() => false)) {
 		const error = /* @__PURE__ */ new Error("[@octokit/webhooks] signature does not match event payload and secret");
 		error.event = event;
 		error.status = 400;
-		return state.eventHandler.receive(error);
+		return error;
 	}
 	let payload;
 	try {
@@ -21955,11 +21955,14 @@ async function verifyAndReceive(state, event) {
 		error.status = 400;
 		throw new AggregateError([error], error.message);
 	}
-	return state.eventHandler.receive({
+	return {
 		id: event.id,
 		name: event.name,
 		payload
-	});
+	};
+}
+async function verifyAndReceive(state, event) {
+	return state.eventHandler.receive(await verifyAndParse(state.secret, event, state.additionalSecrets));
 }
 function normalizeTrailingSlashes(path) {
 	let i = path.length;
@@ -22083,6 +22086,7 @@ var Webhooks = class {
 	removeListener;
 	receive;
 	verifyAndReceive;
+	verifyAndParse;
 	constructor(options) {
 		if (!options || !options.secret) throw new Error("[@octokit/webhooks] options.secret required");
 		const state = {
@@ -22100,6 +22104,9 @@ var Webhooks = class {
 		this.removeListener = state.eventHandler.removeListener;
 		this.receive = state.eventHandler.receive;
 		this.verifyAndReceive = verifyAndReceive.bind(null, state);
+		this.verifyAndParse = async (event) => {
+			return verifyAndParse(state.secret, event, state.additionalSecrets);
+		};
 	}
 };
 // node_modules/.pnpm/@octokit+plugin-paginate-rest@16.0.0_@octokit+core@7.0.8/node_modules/@octokit/plugin-paginate-rest/dist-bundle/index.js
