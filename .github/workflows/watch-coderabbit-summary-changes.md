@@ -52,7 +52,7 @@ tools:
   github: false
 ---
 
-# CodeRabbit update
+# Watch CodeRabbit summary changes
 
 Check that `extractCodeRabbitMergeRisk` in src/index.ts still reads CodeRabbit’s summary comments, and fix it if it
 doesn’t.
