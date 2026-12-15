@@ -3,7 +3,6 @@
   "automerge": true,
   "commitMessageExtra": "to `{{#if isPinDigest}}{{{newDigestShort}}}{{else}}{{#if isMajor}}{{prettyNewMajor}}{{else}}{{#if isSingleVersion}}{{prettyNewVersion}}{{else}}{{#if newValue}}{{{newValue}}}{{else}}{{{newDigestShort}}}{{/if}}{{/if}}{{/if}}{{/if}}`",
   "commitMessageTopic": "`{{{depName}}}`",
-  "dependencyDashboard": true,
   "extends": [
     "config:recommended",
     "security:minimumReleaseAgeNpm",
@@ -13,7 +12,7 @@
   ],
   "gitAuthor": "psirenny-bot[bot] <328334403+psirenny-bot[bot]@users.noreply.github.com>",
   "gitIgnoredAuthors": ["328334403+psirenny-bot[bot]@users.noreply.github.com"],
-  "ignorePresets": ["group:monorepos", "group:recommended"],
+  "ignorePresets": [":dependencyDashboard", "group:monorepos", "group:recommended"],
   "labels": ["Maintenance"],
   "packageRules": [
     {
