@@ -1,5 +1,21 @@
 # coderabbit-linear-risk-score
 
+## 1.2.0
+
+### Minor Changes
+
+- [#22](https://github.com/psirenny/coderabbit-linear-risk-score/pull/22)
+  [`f1599fd`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/f1599fd22086548aca8826b8024dc7da80816cec)
+  Thanks [@psirenny](https://github.com/psirenny)! - Removed CodeRabbit’s notice about path filters from Linear Risk
+  Scores.
+
+### Patch Changes
+
+- [#20](https://github.com/psirenny/coderabbit-linear-risk-score/pull/20)
+  [`095a27e`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/095a27e87443338b7c1edf0ca993b5fe8d803c31)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [renovate](https://github.com/renovatebot/renovate) from `45.30.7` to `45.32.2`.
+
 ## 1.1.0
 
 ### Minor Changes
