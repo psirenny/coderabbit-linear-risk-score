@@ -22,7 +22,7 @@ const receiveVercelConnectWebhook = async (request: Request, connector: string):
     return new Response("Unauthorized", { status: 401 });
   }
 
-  const webhooks = createEventHandler({
+  const webhooks = createEventHandler<{ octokit: ReturnType<typeof getOctokit> }>({
     transform: async (event) => ({
       ...event,
       octokit: getOctokit(await getToken(connector, { subject: { type: "app" } })),
