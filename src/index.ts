@@ -108,7 +108,8 @@ export const extractCodeRabbitMergeRisk = (commentBody: string): CodeRabbitMerge
 
   // “” ← “[View Merge Risk details in Change Stack](https://app.coderabbit.ai/…)”
   const linkLineRegex = /^[ \t]*\[[^\]\n]*\]\([^)\n]*\)[ \t]*$/gmu;
-  const explanation = stripMarkdown(explanationMarkdown.replaceAll(linkLineRegex, ""));
+  const pathFiltersNotice = "Path filters excluded changed files. This rating applies only to the assessed changes.";
+  const explanation = stripMarkdown(explanationMarkdown.replaceAll(linkLineRegex, "").replace(pathFiltersNotice, ""));
 
   if (gitCommitSha === undefined) {
     throw new Error("CodeRabbit’s Merge Risk Git commit SHA wasn’t found.");

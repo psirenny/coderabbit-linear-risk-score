@@ -364,6 +364,16 @@ describe(extractCodeRabbitMergeRisk, () => {
 
       expect(actual).toBe("Returns Promise<void> instead of Promise<string>.");
     });
+
+    it("Removes the path filters notice", () => {
+      const actual = extractCodeRabbitMergeRisk(
+        createCodeRabbitSection(
+          `**Merge Risk:** **🔵 Low**\n${mergeRiskCoverageText}\n\nPath filters excluded changed files. This rating applies only to the assessed changes.\n\nIt adds a retry.`,
+        ),
+      )?.explanation;
+
+      expect(actual).toBe("It adds a retry.");
+    });
   });
 
   describe("Coverage marker", () => {

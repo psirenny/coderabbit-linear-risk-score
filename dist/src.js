@@ -41039,7 +41039,7 @@ const extractCodeRabbitMergeRisk = (commentBody) => {
 	const lineText = stripMarkdown(section.replace(/<!-- final_review_risk_label(?<line>[\s\S]*?)-->/u, "$<line>"));
 	const level = /Merge Risk:\P{L}*(?<level>\p{L}+)/iu.exec(lineText)?.groups?.level;
 	const explanationMarkdown = /final_review_risk_coverage:.*? -->(?<explanation>[\s\S]*)/u.exec(section)?.groups?.explanation ?? "";
-	const explanation = stripMarkdown(explanationMarkdown.replaceAll(/^[ \t]*\[[^\]\n]*\]\([^)\n]*\)[ \t]*$/gmu, ""));
+	const explanation = stripMarkdown(explanationMarkdown.replaceAll(/^[ \t]*\[[^\]\n]*\]\([^)\n]*\)[ \t]*$/gmu, "").replace("Path filters excluded changed files. This rating applies only to the assessed changes.", ""));
 	if (gitCommitSha === void 0) throw new Error("CodeRabbit\u2019s Merge Risk Git commit SHA wasn\u2019t found.");
 	if (level === void 0) throw new Error("CodeRabbit\u2019s Merge Risk level wasn\u2019t found.");
 	const knownLevel = _enum([
