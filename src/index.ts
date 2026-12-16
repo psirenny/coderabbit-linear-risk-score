@@ -4,7 +4,7 @@ import { info, setFailed } from "@actions/core";
 import { context, getOctokit } from "@actions/github";
 import { GitHub } from "@actions/github/lib/utils";
 import { App } from "@octokit/app";
-import { createWebMiddleware } from "@octokit/webhooks";
+import { createWebMiddleware, type Webhooks } from "@octokit/webhooks";
 import { createEnv } from "@t3-oss/env-core";
 import cliTruncate from "cli-truncate";
 import { collapseWhiteSpace } from "collapse-white-space";
@@ -264,8 +264,11 @@ export const main = async (): Promise<void> => {
   }
 };
 
-/** Handle a webhook request to the GitHub App, which syncs the Merge Risk on every repository the app is installed on. */
-export const receiveGitHubWebhook = async (request: Request): Promise<Response> => {
+/** Sync Merge Risk when there’s a CodeRabbit comment. */
+export const registerGitHubAppEvents = (
+  webhooks: Pick<Webhooks<{ octokit: ReturnType<typeof getOctokit> }>, "on">,
+  { getAuthor }: { getAuthor: () => Promise<string> },
+): void => {
   const environment = createEnv({
     emptyStringAsUndefined: true,
     runtimeEnv: process.env,
@@ -275,26 +278,12 @@ export const receiveGitHubWebhook = async (request: Request): Promise<Response> 
       CODERABBIT_MERGE_RISK_LEVEL_LOW: linearRiskScoreLevelSchema.default(defaultLinearRiskScoreLevels.Low),
       CODERABBIT_MERGE_RISK_LEVEL_MINIMAL: linearRiskScoreLevelSchema.default(defaultLinearRiskScoreLevels.Minimal),
       CODERABBIT_MERGE_RISK_LEVEL_MODERATE: linearRiskScoreLevelSchema.default(defaultLinearRiskScoreLevels.Moderate),
-      GITHUB_APP_CLIENT_ID: z.string(),
-      GITHUB_APP_PRIVATE_KEY: z.string(),
-      GITHUB_WEBHOOK_SECRET: z.string(),
     },
   });
 
-  const githubApp = new App({
-    Octokit: GitHub,
-    appId: environment.GITHUB_APP_CLIENT_ID,
-    privateKey: environment.GITHUB_APP_PRIVATE_KEY,
-    webhooks: { secret: environment.GITHUB_WEBHOOK_SECRET },
-  });
-
-  githubApp.webhooks.on(["issue_comment.created", "issue_comment.edited"], async ({ octokit, payload }) => {
+  webhooks.on(["issue_comment.created", "issue_comment.edited"], async ({ octokit, payload }) => {
     await run({
-      getAuthor: async () => {
-        const { data } = await githubApp.octokit.rest.apps.getAuthenticated();
-        const { slug } = z.object({ slug: z.string() }).parse(data);
-        return `${slug}[bot]`;
-      },
+      getAuthor,
       levels: {
         Critical: environment.CODERABBIT_MERGE_RISK_LEVEL_CRITICAL,
         High: environment.CODERABBIT_MERGE_RISK_LEVEL_HIGH,
@@ -305,6 +294,34 @@ export const receiveGitHubWebhook = async (request: Request): Promise<Response> 
       octokit,
       payload,
     });
+  });
+};
+
+/** Handle a webhook request to the GitHub App, which syncs the Merge Risk on every repository the app is installed on. */
+export const receiveGitHubWebhook = async (request: Request): Promise<Response> => {
+  const environment = createEnv({
+    emptyStringAsUndefined: true,
+    runtimeEnv: process.env,
+    server: {
+      GITHUB_APP_CLIENT_ID: z.string(),
+      GITHUB_APP_PRIVATE_KEY: z.string(),
+      GITHUB_WEBHOOK_SECRET: z.string(),
+    },
+  });
+
+  const githubApp = new App({
+    Octokit: GitHub.defaults({ request: { fetch } }),
+    appId: environment.GITHUB_APP_CLIENT_ID,
+    privateKey: environment.GITHUB_APP_PRIVATE_KEY,
+    webhooks: { secret: environment.GITHUB_WEBHOOK_SECRET },
+  });
+
+  registerGitHubAppEvents(githubApp.webhooks, {
+    getAuthor: async () => {
+      const { data } = await githubApp.octokit.rest.apps.getAuthenticated();
+      const { slug } = z.object({ slug: z.string() }).parse(data);
+      return `${slug}[bot]`;
+    },
   });
 
   return z.instanceof(Response).parse(await createWebMiddleware(githubApp.webhooks)(request));

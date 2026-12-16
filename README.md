@@ -71,8 +71,8 @@ Don’t install the app on a repository that also runs the action, or it’ll sy
 
 #### Cloudflare
 
-```sh
-pnpm add github:psirenny/coderabbit-linear-risk-score#v1.0.0
+```shell
+pnpm add github:psirenny/coderabbit-linear-risk-score#v1
 ```
 
 **src/index.js**
@@ -86,8 +86,8 @@ read its environment variables.
 
 #### Vercel
 
-```sh
-pnpm add github:psirenny/coderabbit-linear-risk-score#v1.0.0
+```shell
+pnpm add github:psirenny/coderabbit-linear-risk-score#v1
 ```
 
 **api/github/webhooks.js**
@@ -97,3 +97,16 @@ export { default } from "coderabbit-linear-risk-score/vercel";
 ```
 
 Use Node.js 24.
+
+To use [Vercel Connect](https://vercel.com/docs/connect) instead of a private key and webhook secret, create a GitHub
+connector:
+
+```shell
+vercel connect create github \
+  --name coderabbit-linear-risk-score \
+  --triggers \
+  --trigger-event issue_comment \
+  --trigger-path /api/github/webhooks
+```
+
+Then set `GITHUB_CONNECTOR` to the connector’s UID, such as `github/coderabbit-linear-risk-score`.

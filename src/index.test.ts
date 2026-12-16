@@ -2,7 +2,10 @@ import { readdir, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 import { info, setFailed } from "@actions/core";
+import { App } from "@octokit/app";
 import { Webhooks } from "@octokit/webhooks";
+import { getConnectorMetadata, getToken } from "@vercel/connect";
+import { createConnectWebhookVerifier } from "@vercel/connect/chat";
 import { createEmulator } from "emulate";
 import { Miniflare } from "miniflare";
 import { afterAll, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
@@ -17,6 +20,8 @@ import githubEvent from "./fixtures/github-event.json" with { type: "json" };
 import type { IssueCommentPayload } from "./index.ts";
 
 vi.mock(import("@actions/core"));
+vi.mock(import("@vercel/connect"));
+vi.mock(import("@vercel/connect/chat"));
 
 const gitCommitSha = "294f083a5327a7cdb2f8cbf90a93b625a38021bd";
 const mergeRiskCoverageText = `<!-- final_review_risk_coverage:{"coveredCommitId":"${gitCommitSha}"} -->`;
@@ -36,7 +41,7 @@ const github = await createEmulator({
           app_id: 12_345,
           installations: [{ account: "octo", installation_id: 7 }],
           permissions: { issues: "read", pull_requests: "write" },
-          slug: "risk-score",
+          slug: "coderabbit-linear-risk-score",
         },
       ],
       repos: [{ name: "repo", owner: "octo" }],
@@ -88,6 +93,7 @@ const stubAppEnv = (variableMap: Readonly<Record<string, string>> = {}): void =>
 vi.stubEnv("GITHUB_API_URL", github.url);
 vi.stubEnv("GITHUB_EVENT_PATH", fileURLToPath(new URL("fixtures/github-event.json", import.meta.url)));
 const { getOctokit } = await import("@actions/github");
+const { GitHub } = await import("@actions/github/lib/utils");
 const {
   convertToLinearRiskScore,
   defaultLinearRiskScoreLevels,
@@ -97,6 +103,7 @@ const {
   receiveGitHubWebhook,
   run,
 } = await import("./index.ts");
+const { default: vercelHandler } = await import("./webhooks/vercel.ts");
 
 const octo = getOctokit("octo-token");
 const codeRabbit = getOctokit("coderabbit-token");
@@ -162,7 +169,7 @@ const runAsAction = async (overrides?: Partial<IssueCommentPayload>): Promise<vo
 const webhookRequest = async ({
   payload,
   secret = "webhook-secret",
-  url = "https://risk-score.vercel.app/api/github/webhooks",
+  url = "https://coderabbit-linear-risk-score.vercel.app/api/github/webhooks",
 }: { payload?: Partial<typeof githubEvent>; secret?: string; url?: URL | string } = {}): Promise<Request> => {
   const body = JSON.stringify({ ...githubEvent, installation: { id: 7 }, ...payload });
 
@@ -176,6 +183,76 @@ const webhookRequest = async ({
     },
     method: "POST",
   });
+};
+
+/** Request a token from GitHub. */
+const createInstallationToken = async (): Promise<string> => {
+  const app = new App({ Octokit: GitHub, appId: "12345", privateKey: appPrivateKey });
+  const authentication = await app.octokit.auth({ installationId: 7, type: "installation" });
+  return z.object({ token: z.string() }).parse(authentication).token;
+};
+
+/** Mock Vercel Connect. */
+const stubVercelConnect = async (): Promise<void> => {
+  vi.stubEnv("GITHUB_CONNECTOR", "github/coderabbit-linear-risk-score");
+  vi.mocked(createConnectWebhookVerifier).mockReturnValue(vi.fn<() => Promise<true>>().mockResolvedValue(true));
+  vi.mocked(getToken).mockResolvedValue(await createInstallationToken());
+  vi.mocked(getConnectorMetadata).mockResolvedValue({
+    createdAt: 0,
+    id: "scl_coderabbit_linear_risk_score",
+    name: "coderabbit-linear-risk-score",
+    service: "github",
+    type: "github",
+    uid: "github/coderabbit-linear-risk-score",
+    updatedAt: 0,
+    vendor: { appSlug: "coderabbit-linear-risk-score" },
+  });
+};
+
+/** Start the Cloudflare worker. */
+const startCloudflareWorker = async (): Promise<URL> => {
+  const distFileDirectoryUrl = new URL("../dist/", import.meta.url);
+  const relativeFilePathList = await readdir(distFileDirectoryUrl, { recursive: true });
+  const worker = new Miniflare({
+    workers: [
+      {
+        config: {
+          compatibilityDate: "2026-11-17",
+          compatibilityFlags: ["nodejs_compat"],
+          env: {
+            GITHUB_API_URL: { type: "text", value: github.url },
+            GITHUB_APP_CLIENT_ID: { type: "text", value: "12345" },
+            GITHUB_APP_PRIVATE_KEY: { type: "text", value: appPrivateKey },
+            GITHUB_WEBHOOK_SECRET: { type: "text", value: "webhook-secret" },
+          },
+          manifest: {
+            mainModule: "webhooks/cloudflare.js",
+            modules: Object.fromEntries(
+              await Promise.all(
+                relativeFilePathList
+                  .filter((relativeFilePath) => relativeFilePath.endsWith(".js"))
+                  .map(
+                    async (relativeFilePath) =>
+                      [
+                        relativeFilePath,
+                        {
+                          contents: await readFile(new URL(relativeFilePath, distFileDirectoryUrl), "utf8"),
+                          type: "esm",
+                        },
+                      ] as const,
+                  ),
+              ),
+            ),
+          },
+          name: "coderabbit-linear-risk-score",
+        },
+      },
+    ],
+  });
+
+  onTestFinished(async () => worker.dispose());
+
+  return new URL("/api/github/webhooks", await worker.ready);
 };
 
 describe(extractCodeRabbitMergeRisk, () => {
@@ -428,7 +505,7 @@ describe("GitHub", () => {
 
       expect(actual).toStrictEqual([
         { body: createLinearRiskScoreComment(1), login: "github-actions[bot]" },
-        { body: createLinearRiskScoreComment(1), login: "risk-score[bot]" },
+        { body: createLinearRiskScoreComment(1), login: "coderabbit-linear-risk-score[bot]" },
       ]);
     });
 
@@ -634,53 +711,88 @@ describe("GitHub", () => {
       });
     });
 
-    it("Runs on Cloudflare Workers", async () => {
-      await openPullRequest(createCodeRabbitSection(`**Merge Risk:** **🔵 Low**\n${mergeRiskCoverageText}`));
-      const distFileDirectoryUrl = new URL("../dist/", import.meta.url);
-      const relativeFilePathList = await readdir(distFileDirectoryUrl, { recursive: true });
-      const worker = new Miniflare({
-        workers: [
-          {
-            config: {
-              compatibilityDate: "2026-11-17",
-              compatibilityFlags: ["nodejs_compat"],
-              env: {
-                GITHUB_API_URL: { type: "text", value: github.url },
-                GITHUB_APP_CLIENT_ID: { type: "text", value: "12345" },
-                GITHUB_APP_PRIVATE_KEY: { type: "text", value: appPrivateKey },
-                GITHUB_WEBHOOK_SECRET: { type: "text", value: "webhook-secret" },
-              },
-              manifest: {
-                mainModule: "webhooks/cloudflare.js",
-                modules: Object.fromEntries(
-                  await Promise.all(
-                    relativeFilePathList
-                      .filter((relativeFilePath) => relativeFilePath.endsWith(".js"))
-                      .map(
-                        async (relativeFilePath) =>
-                          [
-                            relativeFilePath,
-                            {
-                              contents: await readFile(new URL(relativeFilePath, distFileDirectoryUrl), "utf8"),
-                              type: "esm",
-                            },
-                          ] as const,
-                      ),
-                  ),
-                ),
-              },
-              name: "risk-score",
-            },
-          },
-        ],
+    describe("Cloudflare", () => {
+      it("Syncs a comment", async () => {
+        await openPullRequest(createCodeRabbitSection(`**Merge Risk:** **🔵 Low**\n${mergeRiskCoverageText}`));
+        const url = await startCloudflareWorker();
+
+        await fetch(await webhookRequest({ url }));
+        const actual = await otherComments();
+
+        expect(actual).toStrictEqual([
+          { body: createLinearRiskScoreComment(1), login: "coderabbit-linear-risk-score[bot]" },
+        ]);
       });
 
-      onTestFinished(async () => worker.dispose());
+      it("Syncs a super long comment", async () => {
+        const mergeRisk = createCodeRabbitSection(`**Merge Risk:** **🔵 Low**\n${mergeRiskCoverageText}`);
+        await openPullRequest(`${mergeRisk}\n${"Lorem ipsum ".repeat(3000)}`);
+        const url = await startCloudflareWorker();
 
-      await fetch(await webhookRequest({ url: new URL("/api/github/webhooks", await worker.ready) }));
-      const actual = await otherComments();
+        await fetch(await webhookRequest({ url }));
+        const actual = await otherComments();
 
-      expect(actual).toStrictEqual([{ body: createLinearRiskScoreComment(1), login: "risk-score[bot]" }]);
+        expect(actual).toStrictEqual([
+          { body: createLinearRiskScoreComment(1), login: "coderabbit-linear-risk-score[bot]" },
+        ]);
+      });
+    });
+
+    describe("Vercel", () => {
+      const lowRisk = createCodeRabbitSection(`**Merge Risk:** **🔵 Low**\n${mergeRiskCoverageText}`);
+
+      it("Uses the private key without a connector", async () => {
+        await openPullRequest(lowRisk);
+        stubAppEnv();
+
+        await vercelHandler.fetch(await webhookRequest());
+        const actual = await otherComments();
+
+        expect(actual).toStrictEqual([
+          { body: createLinearRiskScoreComment(1), login: "coderabbit-linear-risk-score[bot]" },
+        ]);
+      });
+
+      it("Syncs with Vercel Connect", async () => {
+        await openPullRequest(lowRisk);
+        await stubVercelConnect();
+
+        const response = await vercelHandler.fetch(await webhookRequest());
+        const actual = { comments: await otherComments(), status: response.status };
+
+        expect(actual).toStrictEqual({
+          comments: [{ body: createLinearRiskScoreComment(1), login: "coderabbit-linear-risk-score[bot]" }],
+          status: 200,
+        });
+      });
+
+      it("Doesn’t post again with Vercel Connect", async () => {
+        await openPullRequest(lowRisk);
+        await stubVercelConnect();
+
+        await vercelHandler.fetch(await webhookRequest());
+        await vercelHandler.fetch(await webhookRequest());
+        const actual = await otherComments();
+
+        expect(actual).toStrictEqual([
+          { body: createLinearRiskScoreComment(1), login: "coderabbit-linear-risk-score[bot]" },
+        ]);
+      });
+
+      it("Rejects a request that Vercel Connect didn’t sign", async () => {
+        await openPullRequest(lowRisk);
+        await stubVercelConnect();
+        vi.mocked(createConnectWebhookVerifier).mockReturnValue(
+          vi.fn<() => Promise<true>>().mockRejectedValue(new Error("Missing Authorization bearer token")),
+        );
+
+        const response = await vercelHandler.fetch(await webhookRequest());
+        const actual = { comments: await otherComments(), status: response.status };
+
+        expect(actual).toStrictEqual({ comments: [], status: 401 });
+        expect(createConnectWebhookVerifier).toHaveBeenCalledWith({ connector: "github/coderabbit-linear-risk-score" });
+        expect(getToken).not.toHaveBeenCalled();
+      });
     });
   });
 });
