@@ -1,5 +1,35 @@
 # coderabbit-linear-risk-score
 
+## 1.1.0
+
+### Minor Changes
+
+- [#19](https://github.com/psirenny/coderabbit-linear-risk-score/pull/19)
+  [`175b1a5`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/175b1a5e4bd761717db397bd9df22fc9ca12e88b)
+  Thanks [@psirenny](https://github.com/psirenny)! - Added support for Vercel Connect.
+
+### Patch Changes
+
+- [#19](https://github.com/psirenny/coderabbit-linear-risk-score/pull/19)
+  [`175b1a5`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/175b1a5e4bd761717db397bd9df22fc9ca12e88b)
+  Thanks [@psirenny](https://github.com/psirenny)! - Fixed the GitHub App not syncing long CodeRabbit comments on
+  Cloudflare.
+
+- [#18](https://github.com/psirenny/coderabbit-linear-risk-score/pull/18)
+  [`befb399`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/befb39962491c2e0869de6a2625e8529251c2aad)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [renovate](https://github.com/renovatebot/renovate) from `45.30.6` to `45.30.7`.
+
+- [#18](https://github.com/psirenny/coderabbit-linear-risk-score/pull/18)
+  [`befb399`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/befb39962491c2e0869de6a2625e8529251c2aad)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [changesets/action](https://github.com/changesets/action) from `v2.1.2` to `v2.2.0`.
+
+- [#16](https://github.com/psirenny/coderabbit-linear-risk-score/pull/16)
+  [`3cd9dce`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/3cd9dce4654335e60b7bcf170d9f6f7c2d75c989)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [renovate](https://github.com/renovatebot/renovate) from `45.30.4` to `45.30.6`.
+
 ## 1.0.0
 
 ### Major Changes
