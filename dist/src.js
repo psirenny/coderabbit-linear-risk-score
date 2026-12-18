@@ -41094,20 +41094,21 @@ const run = async ({ getAuthor, levels, octokit, payload }) => {
 		per_page: 100
 	});
 	const linearRiskScore = convertToLinearRiskScore(codeRabbitMergeRisk, levels);
-	const linearExtensionText = `<!-- linear:extension ${JSON.stringify({
+	const commentBodyHidden = `<!-- linear:extension ${JSON.stringify({
 		plugins: [linearRiskScore],
 		version: 1
 	}).replaceAll(">", String.raw`\u003E`)} -->`;
+	const commentBody = `${commentBodyHidden}\n${`Synced CodeRabbit\u2019s Merge Risk assessment to Linear\u2019s [Risk Score](https://linear.review/${repository.owner}/${repository.repo}/pull/${payload.issue.number}).`}`;
 	const currentComment = commentList.find((listedComment) => listedComment.user?.login === author && listedComment.body?.startsWith("<!-- linear:extension ") === true && listedComment.body.includes(`"plugin":"riskScore"`));
 	const description = `Linear Risk Level ${linearRiskScore.level} for CodeRabbit\u2019s ${codeRabbitMergeRisk.level} Merge Risk`;
-	if (currentComment?.body === linearExtensionText) {
+	if (currentComment?.body?.startsWith(commentBodyHidden) === true) {
 		info(`${description} was already posted.`);
 		return;
 	}
 	if (currentComment === void 0) {
 		await octokit.rest.issues.createComment({
 			...repository,
-			body: linearExtensionText,
+			body: commentBody,
 			issue_number: payload.issue.number
 		});
 		info(`Posted ${description}.`);
@@ -41115,7 +41116,7 @@ const run = async ({ getAuthor, levels, octokit, payload }) => {
 	}
 	await octokit.rest.issues.updateComment({
 		...repository,
-		body: linearExtensionText,
+		body: commentBody,
 		comment_id: currentComment.id
 	});
 	info(`Updated to ${description}.`);

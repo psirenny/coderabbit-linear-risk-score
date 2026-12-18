@@ -1,0 +1,2 @@
+<!-- linear:extension {"plugins":[{"explanations":["This retries failed webhook deliveries in sendWebhook.","A retry can now send the same event twice if the receiver times out after accepting it."],"level":2,"plugin":"riskScore","sha":"294f083a5327a7cdb2f8cbf90a93b625a38021bd"}],"version":1} -->
+Synced CodeRabbit’s Merge Risk assessment to Linear’s [Risk Score](https://linear.review/octo/repo/pull/1).

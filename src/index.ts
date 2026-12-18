@@ -198,8 +198,11 @@ export const run = async ({
   });
 
   const linearRiskScore = convertToLinearRiskScore(codeRabbitMergeRisk, levels);
+
   // Escaping `>` keeps a `-->` in CodeRabbit’s text from ending the HTML comment early.
-  const linearExtensionText = `<!-- linear:extension ${JSON.stringify({ plugins: [linearRiskScore], version: 1 }).replaceAll(">", String.raw`\u003E`)} -->`;
+  const commentBodyHidden = `<!-- linear:extension ${JSON.stringify({ plugins: [linearRiskScore], version: 1 }).replaceAll(">", String.raw`\u003E`)} -->`;
+  const commentBodyVisible = `Synced CodeRabbit’s Merge Risk assessment to Linear’s [Risk Score](https://linear.review/${repository.owner}/${repository.repo}/pull/${payload.issue.number}).`;
+  const commentBody = `${commentBodyHidden}\n${commentBodyVisible}`;
 
   const currentComment = commentList.find(
     (listedComment) =>
@@ -210,7 +213,7 @@ export const run = async ({
 
   const description = `Linear Risk Level ${linearRiskScore.level} for CodeRabbit’s ${codeRabbitMergeRisk.level} Merge Risk`;
 
-  if (currentComment?.body === linearExtensionText) {
+  if (currentComment?.body?.startsWith(commentBodyHidden) === true) {
     info(`${description} was already posted.`);
     return;
   }
@@ -218,7 +221,7 @@ export const run = async ({
   if (currentComment === undefined) {
     await octokit.rest.issues.createComment({
       ...repository,
-      body: linearExtensionText,
+      body: commentBody,
       issue_number: payload.issue.number,
     });
     info(`Posted ${description}.`);
@@ -227,7 +230,7 @@ export const run = async ({
 
   await octokit.rest.issues.updateComment({
     ...repository,
-    body: linearExtensionText,
+    body: commentBody,
     comment_id: currentComment.id,
   });
   info(`Updated to ${description}.`);

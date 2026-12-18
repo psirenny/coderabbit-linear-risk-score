@@ -17,6 +17,9 @@ import codeRabbitSummaryComment202610 from "./fixtures/coderabbit-summary-commen
 import codeRabbitSummaryComment202611 from "./fixtures/coderabbit-summary-comment-2026-11.txt?raw";
 import codeRabbitSummaryComment202612 from "./fixtures/coderabbit-summary-comment-2026-12.txt?raw";
 import githubEvent from "./fixtures/github-event.json" with { type: "json" };
+import linearRiskScoreComment202610 from "./fixtures/linear-risk-score-comment-2026-10.txt?raw";
+import linearRiskScoreComment202611 from "./fixtures/linear-risk-score-comment-2026-11.txt?raw";
+import linearRiskScoreComment202612 from "./fixtures/linear-risk-score-comment-2026-12.txt?raw";
 import type { IssueCommentPayload } from "./index.ts";
 
 vi.mock(import("@actions/core"));
@@ -26,8 +29,14 @@ vi.mock(import("@vercel/connect/chat"));
 const gitCommitSha = "294f083a5327a7cdb2f8cbf90a93b625a38021bd";
 const mergeRiskCoverageText = `<!-- final_review_risk_coverage:{"coveredCommitId":"${gitCommitSha}"} -->`;
 
-const createLinearRiskScoreComment = (level: 1 | 2 | 3 | 4): string =>
+const createLinearExtensionText = (level: 1 | 2 | 3 | 4): string =>
   `<!-- linear:extension {"plugins":[{"explanations":[],"level":${level},"plugin":"riskScore","sha":"${gitCommitSha}"}],"version":1} -->`;
+
+const linearRiskScoreText =
+  "Synced CodeRabbit’s Merge Risk assessment to Linear’s [Risk Score](https://linear.review/octo/repo/pull/1).";
+
+const createLinearRiskScoreComment = (level: 1 | 2 | 3 | 4): string =>
+  `${createLinearExtensionText(level)}\n${linearRiskScoreText}`;
 
 const createCodeRabbitSection = (content: string): string =>
   `<!-- final_review_risk_start -->\n${content}\n<!-- final_review_risk_end -->`;
@@ -548,7 +557,7 @@ describe("GitHub", () => {
 
         expect(actual).toStrictEqual([
           {
-            body: `<!-- linear:extension {"plugins":[{"explanations":["A retry now writes --\\u003E into the page."],"level":1,"plugin":"riskScore","sha":"${gitCommitSha}"}],"version":1} -->`,
+            body: `<!-- linear:extension {"plugins":[{"explanations":["A retry now writes --\\u003E into the page."],"level":1,"plugin":"riskScore","sha":"${gitCommitSha}"}],"version":1} -->\n${linearRiskScoreText}`,
             login: "github-actions[bot]",
           },
         ]);
@@ -655,6 +664,21 @@ describe("GitHub", () => {
 
         expect(actual).toStrictEqual([{ body: createLinearRiskScoreComment(1), login: "github-actions[bot]" }]);
       });
+
+      it.each([
+        ["v2026-10", codeRabbitSummaryComment202610, linearRiskScoreComment202610],
+        ["v2026-11", codeRabbitSummaryComment202611, linearRiskScoreComment202611],
+        ["v2026-12", codeRabbitSummaryComment202612, linearRiskScoreComment202612],
+      ])(
+        "Posts a visible comment for each CodeRabbit Risk Score assessment (%s)",
+        async (_version, summaryComment, expected) => {
+          await openPullRequest(summaryComment);
+          await runAsAction();
+          const actual = await otherComments();
+
+          expect(actual).toStrictEqual([{ body: expected.trimEnd(), login: "github-actions[bot]" }]);
+        },
+      );
     });
   });
 
