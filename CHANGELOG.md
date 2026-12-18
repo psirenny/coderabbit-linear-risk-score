@@ -1,5 +1,46 @@
 # coderabbit-linear-risk-score
 
+## 1.3.0
+
+### Minor Changes
+
+- [#28](https://github.com/psirenny/coderabbit-linear-risk-score/pull/28)
+  [`e98c8a2`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/e98c8a2804764ea1e7154fcc8593744d9513c66f)
+  Thanks [@psirenny](https://github.com/psirenny)! - Explained the Linear Risk Score in its GitHub comment, which looked
+  empty before.
+
+### Patch Changes
+
+- [#27](https://github.com/psirenny/coderabbit-linear-risk-score/pull/27)
+  [`846ac95`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/846ac95a1c2ae9ceb51822ed235910ce0103b862)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated [vite](https://github.com/vitejs/vite) from
+  `8.4.2` to `8.4.3`.
+
+- [#27](https://github.com/psirenny/coderabbit-linear-risk-score/pull/27)
+  [`846ac95`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/846ac95a1c2ae9ceb51822ed235910ce0103b862)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [renovate](https://github.com/renovatebot/renovate) from `45.32.5` to `45.35.2`.
+
+- [#27](https://github.com/psirenny/coderabbit-linear-risk-score/pull/27)
+  [`846ac95`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/846ac95a1c2ae9ceb51822ed235910ce0103b862)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated [oxlint](https://github.com/oxc-project/oxc)
+  from `1.97.0` to `1.98.0`.
+
+- [#24](https://github.com/psirenny/coderabbit-linear-risk-score/pull/24)
+  [`2c91a75`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/2c91a7510b47e45fd30676116a1ee40964fc0437)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [renovate](https://github.com/renovatebot/renovate) from `45.32.2` to `45.32.5`.
+
+- [#26](https://github.com/psirenny/coderabbit-linear-risk-score/pull/26)
+  [`05dfa99`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/05dfa991dbd1a0f1c96fc78ff98c86b35df637cf)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [@vercel/connect](https://github.com/vercel/vercel) from `3.0.0` to `3.0.1`.
+
+- [#27](https://github.com/psirenny/coderabbit-linear-risk-score/pull/27)
+  [`846ac95`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/846ac95a1c2ae9ceb51822ed235910ce0103b862)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated [oxfmt](https://github.com/oxc-project/oxc)
+  from `0.82.0` to `0.83.0`.
+
 ## 1.2.0
 
 ### Minor Changes
