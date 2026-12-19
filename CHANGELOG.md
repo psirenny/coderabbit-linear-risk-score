@@ -1,5 +1,34 @@
 # coderabbit-linear-risk-score
 
+## 1.3.1
+
+### Patch Changes
+
+- [#29](https://github.com/psirenny/coderabbit-linear-risk-score/pull/29)
+  [`bf56a94`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/bf56a942aeda25d09bc8121fea23b59a62997152)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated [turbo](https://github.com/vercel/turborepo)
+  from `2.11.14` to `2.11.15`.
+
+- [#29](https://github.com/psirenny/coderabbit-linear-risk-score/pull/29)
+  [`bf56a94`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/bf56a942aeda25d09bc8121fea23b59a62997152)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [miniflare](https://github.com/cloudflare/workers-sdk) from `5.20261208.1` to `5.20261210.0`.
+
+- [#29](https://github.com/psirenny/coderabbit-linear-risk-score/pull/29)
+  [`bf56a94`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/bf56a942aeda25d09bc8121fea23b59a62997152)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated [vite](https://github.com/vitejs/vite) from
+  `8.4.3` to `8.4.4`.
+
+- [#29](https://github.com/psirenny/coderabbit-linear-risk-score/pull/29)
+  [`bf56a94`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/bf56a942aeda25d09bc8121fea23b59a62997152)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [actions/create-github-app-token](https://github.com/actions/create-github-app-token) from `v3.4.0` to `v3.5.0`.
+
+- [#29](https://github.com/psirenny/coderabbit-linear-risk-score/pull/29)
+  [`bf56a94`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/bf56a942aeda25d09bc8121fea23b59a62997152)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [renovate](https://github.com/renovatebot/renovate) from `45.35.2` to `45.38.0`.
+
 ## 1.3.0
 
 ### Minor Changes
