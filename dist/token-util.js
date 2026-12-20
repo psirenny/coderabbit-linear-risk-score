@@ -5,7 +5,7 @@ function __require() {
 	__require = () => require;
 	return require;
 }
-// node_modules/.pnpm/@vercel+oidc@6.0.1/node_modules/@vercel/oidc/dist/token-error.js
+// node_modules/.pnpm/@vercel+oidc@6.0.3/node_modules/@vercel/oidc/dist/token-error.js
 var require_token_error = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -43,7 +43,7 @@ var require_token_error = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 	0 && (module.exports = { VercelOidcTokenError });
 }));
-// node_modules/.pnpm/@vercel+oidc@6.0.1/node_modules/@vercel/oidc/dist/auth-errors.js
+// node_modules/.pnpm/@vercel+oidc@6.0.3/node_modules/@vercel/oidc/dist/auth-errors.js
 var require_auth_errors = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -100,7 +100,7 @@ var require_auth_errors = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		VercelAppTokenError
 	});
 }));
-// node_modules/.pnpm/@vercel+cli-exec@2.0.0/node_modules/@vercel/cli-exec/dist/errors.js
+// node_modules/.pnpm/@vercel+cli-exec@2.0.2/node_modules/@vercel/cli-exec/dist/errors.js
 var require_errors = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -1915,7 +1915,7 @@ var require_execa = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		});
 	};
 }));
-// node_modules/.pnpm/@vercel+cli-exec@2.0.0/node_modules/@vercel/cli-exec/dist/envpath.js
+// node_modules/.pnpm/@vercel+cli-exec@2.0.2/node_modules/@vercel/cli-exec/dist/envpath.js
 var require_envpath = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __create = Object.create;
 	var __defProp = Object.defineProperty;
@@ -1988,7 +1988,7 @@ var require_envpath = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		splitPath
 	});
 }));
-// node_modules/.pnpm/@vercel+cli-exec@2.0.0/node_modules/@vercel/cli-exec/dist/errutils.js
+// node_modules/.pnpm/@vercel+cli-exec@2.0.2/node_modules/@vercel/cli-exec/dist/errutils.js
 var require_errutils = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -2028,7 +2028,7 @@ var require_errutils = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		isMissingPathError
 	});
 }));
-// node_modules/.pnpm/@vercel+cli-exec@2.0.0/node_modules/@vercel/cli-exec/dist/fsutils.js
+// node_modules/.pnpm/@vercel+cli-exec@2.0.2/node_modules/@vercel/cli-exec/dist/fsutils.js
 var require_fsutils = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __create = Object.create;
 	var __defProp = Object.defineProperty;
@@ -2121,7 +2121,7 @@ var require_fsutils = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		statIfExists
 	});
 }));
-// node_modules/.pnpm/@vercel+cli-exec@2.0.0/node_modules/@vercel/cli-exec/dist/safety.js
+// node_modules/.pnpm/@vercel+cli-exec@2.0.2/node_modules/@vercel/cli-exec/dist/safety.js
 var require_safety = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __create = Object.create;
 	var __defProp = Object.defineProperty;
@@ -2245,7 +2245,7 @@ var require_safety = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		getUnsafeStatsReason
 	});
 }));
-// node_modules/.pnpm/@vercel+cli-exec@2.0.0/node_modules/@vercel/cli-exec/dist/lookup.js
+// node_modules/.pnpm/@vercel+cli-exec@2.0.2/node_modules/@vercel/cli-exec/dist/lookup.js
 var require_lookup = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __create = Object.create;
 	var __defProp = Object.defineProperty;
@@ -2620,7 +2620,7 @@ var require_lookup = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		toVercelCliInvocation
 	});
 }));
-// node_modules/.pnpm/@vercel+cli-exec@2.0.0/node_modules/@vercel/cli-exec/dist/exec.js
+// node_modules/.pnpm/@vercel+cli-exec@2.0.2/node_modules/@vercel/cli-exec/dist/exec.js
 var require_exec = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __create = Object.create;
 	var __defProp = Object.defineProperty;
@@ -2723,7 +2723,7 @@ var require_exec = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	}
 	0 && (module.exports = { execVercelCli });
 }));
-// node_modules/.pnpm/@vercel+cli-exec@2.0.0/node_modules/@vercel/cli-exec/dist/index.js
+// node_modules/.pnpm/@vercel+cli-exec@2.0.2/node_modules/@vercel/cli-exec/dist/index.js
 var require_dist$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -2763,7 +2763,7 @@ var require_dist$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		findVercelCli
 	});
 }));
-// node_modules/.pnpm/@vercel+cli-config@0.5.1/node_modules/@vercel/cli-config/dist/index.js
+// node_modules/.pnpm/@vercel+cli-config@0.6.1/node_modules/@vercel/cli-config/dist/index.js
 var require_dist = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __create = Object.create;
 	var __defProp = Object.defineProperty;
@@ -7382,10 +7382,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
 		useNativeBinary: boolean2().optional(),
 		nativeBinaryAutoOptIn: boolean2().optional(),
 		usedBefore: boolean2().optional(),
+		agentOnboardingSeen: boolean2().optional(),
 		loginWelcomeSeen: boolean2().optional(),
 		loginIntroductionSeen: boolean2().optional(),
 		mfaReminderCheckedAt: number2().optional(),
-		deployWithoutCommand: boolean2().optional()
+		deployWithoutCommand: boolean2().optional(),
+		dpopLogin: boolean2().optional()
 	});
 	function formatCredStorageError(value) {
 		return `Invalid value for \`credStorage\`: ${JSON.stringify(value)}. Expected one of: ${CRED_STORAGE_CONFIG_VALUES.map((storage) => JSON.stringify(storage)).join(", ")}.`;
@@ -7453,7 +7455,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
 	var defaultGlobalConfig = {
 		"// Note": "This is your Vercel config file. For more information see the global configuration documentation.",
 		"// Docs": `${DOCS_URL}#config.json`,
-		usedBefore: !1
+		usedBefore: !1,
+		agentOnboardingSeen: !1
 	};
 	function getDefaultAuthConfig() {
 		return {
@@ -7633,7 +7636,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
 		writeGlobalConfigFile
 	});
 }));
-// node_modules/.pnpm/@vercel+oidc@6.0.1/node_modules/@vercel/oidc/dist/token-io.js
+// node_modules/.pnpm/@vercel+oidc@6.0.3/node_modules/@vercel/oidc/dist/token-io.js
 var require_token_io = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __create = Object.create;
 	var __defProp = Object.defineProperty;
@@ -7700,7 +7703,7 @@ var require_token_io = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		getUserDataDir
 	});
 }));
-// node_modules/.pnpm/@vercel+oidc@6.0.1/node_modules/@vercel/oidc/dist/oauth.js
+// node_modules/.pnpm/@vercel+oidc@6.0.3/node_modules/@vercel/oidc/dist/oauth.js
 var require_oauth = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -7775,7 +7778,7 @@ var require_oauth = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		refreshTokenRequest
 	});
 }));
-// node_modules/.pnpm/@vercel+oidc@6.0.1/node_modules/@vercel/oidc/dist/token-util.js
+// node_modules/.pnpm/@vercel+oidc@6.0.3/node_modules/@vercel/oidc/dist/token-util.js
 var require_token_util = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __create = Object.create;
 	var __defProp = Object.defineProperty;
@@ -7891,7 +7894,7 @@ var require_token_util = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			const stderr = error instanceof import_cli_exec.VercelCliError ? error.stderr?.trim() : void 0;
 			if (stderr && !message.includes(stderr)) message = `${message}
 ${stderr}`.trim();
-			throw new import_token_error.VercelOidcTokenError(message ? `Failed to refresh OIDC token with the Vercel CLI: ${message}` : "Failed to refresh OIDC token with the Vercel CLI");
+			throw new import_token_error.VercelOidcTokenError(message ? `Failed to refresh OIDC token with the Vercel CLI: ${message}` : "Failed to refresh OIDC token with the Vercel CLI", error);
 		}
 	}
 	async function getVercelOidcToken(authToken, projectId, teamId) {
@@ -7968,4 +7971,4 @@ ${stderr}`.trim();
 		saveToken
 	});
 }));
-export { require_token_error as i, require_dist as n, require_auth_errors as r, require_token_util as t };
+export { require_token_error as a, require_auth_errors as i, require_dist as n, require_dist$1 as r, require_token_util as t };
