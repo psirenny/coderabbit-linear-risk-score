@@ -1,6 +1,6 @@
 import { t as __commonJSMin } from "./rolldown-runtime.js";
-import { a as require_token_error, n as require_dist, r as require_dist$1, t as require_token_util } from "./token-util.js";
-// node_modules/.pnpm/@vercel+oidc@6.0.3/node_modules/@vercel/oidc/dist/token.js
+import { a as require_token_error, n as require_cli_files, r as require_dist, t as require_token_util } from "./token-util.js";
+// node_modules/.pnpm/@vercel+oidc@6.0.4/node_modules/@vercel/oidc/dist/token.js
 var require_token = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -25,8 +25,8 @@ var require_token = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var token_exports = {};
 	__export(token_exports, { refreshToken: () => refreshToken });
 	module.exports = __toCommonJS(token_exports);
-	var import_cli_config = require_dist();
-	var import_cli_exec = require_dist$1();
+	var import_cli_files = require_cli_files();
+	var import_cli_exec = require_dist();
 	var import_token_error = require_token_error();
 	var import_token_util = require_token_util();
 	async function refreshToken(options) {
@@ -60,11 +60,11 @@ var require_token = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		return error instanceof import_token_error.VercelOidcTokenError && error.cause instanceof import_cli_exec.VercelCliError && (error.cause.code === "VERCEL_CLI_NOT_FOUND" || error.cause.code === "VERCEL_CLI_ERRORED");
 	}
 	function requiresCliLogin() {
-		const configDir = (0, import_cli_config.getGlobalPathConfig)();
-		if (process.env.__VERCEL_FF_DPOP === "1" || (0, import_cli_config.getLikelyEffectiveCredStorage)(configDir) === "keyring") return true;
+		const configDir = (0, import_cli_files.getGlobalPathConfig)();
+		if (process.env.__VERCEL_FF_DPOP === "1" || (0, import_cli_files.getLikelyEffectiveCredStorage)(configDir) === "keyring") return true;
 		if (process.env.__VERCEL_FF_DPOP === "0") return false;
 		try {
-			return (0, import_cli_config.readGlobalConfigFile)((0, import_cli_config.getConfigFilePath)(configDir)).dpopLogin === true;
+			return (0, import_cli_files.readGlobalConfigFile)((0, import_cli_files.getConfigFilePath)(configDir)).dpopLogin === true;
 		} catch (error) {
 			if (error.code === "ENOENT") return false;
 			throw error;

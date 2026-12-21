@@ -7,7 +7,6 @@ import { constants, existsSync, promises, readFileSync } from "fs";
 import "path";
 import * as events from "events";
 import { Buffer as Buffer$1 } from "node:buffer";
-import { stripVTControlCharacters } from "node:util";
 import { createHmac, createPrivateKey, subtle, timingSafeEqual } from "node:crypto";
 import "child_process";
 import "timers";
@@ -23832,7 +23831,7 @@ function sliceAnsi(string, start, end) {
 	}
 	return output.finish();
 }
-// node_modules/.pnpm/cli-truncate@6.2.0/node_modules/cli-truncate/index.js
+// node_modules/.pnpm/cli-truncate@6.2.1/node_modules/cli-truncate/index.js
 const validPositions = /* @__PURE__ */ new Set([
 	"start",
 	"middle",
@@ -23840,18 +23839,19 @@ const validPositions = /* @__PURE__ */ new Set([
 ]);
 function getVisibleColumns(text) {
 	const visibleColumns = [];
-	for (const { segment } of new Intl.Segmenter().segment(stripVTControlCharacters(text))) {
+	for (const { segment } of new Intl.Segmenter().segment(stripAnsi(text))) {
 		const width = stringWidth(segment);
 		for (let column = 0; column < width; column++) visibleColumns.push(column === 0 ? segment : "");
 	}
 	return visibleColumns;
 }
 function getIndexOfNearestSpace(visibleColumns, wantedIndex, shouldSearchRight) {
-	if (visibleColumns[wantedIndex] === " ") return wantedIndex;
+	if (shouldSearchRight && visibleColumns[wantedIndex - 1] === " ") return wantedIndex;
 	const direction = shouldSearchRight ? 1 : -1;
 	for (let index = 0; index <= 3; index++) {
 		const finalIndex = wantedIndex + index * direction;
-		if (visibleColumns[finalIndex] === " ") return finalIndex;
+		const keptColumns = shouldSearchRight ? visibleColumns.slice(finalIndex) : visibleColumns.slice(0, finalIndex);
+		if (visibleColumns[finalIndex] === " " && keptColumns.join("").trim() !== "") return finalIndex;
 	}
 	return wantedIndex;
 }
@@ -23867,20 +23867,21 @@ function validateInput(text, columns, position, truncationCharacter) {
 	if (typeof truncationCharacter !== "string") throw new TypeError(`Expected \`options.truncationCharacter\` to be a string, got ${typeof truncationCharacter}`);
 }
 function cliTruncate(text, columns, options = {}) {
-	const { position = "end", space = false, preferTruncationOnSpace = false } = options;
-	let { truncationCharacter = "\u2026" } = options;
+	const { position = "end", preferTruncationOnSpace = false, truncationCharacter = "\u2026" } = options;
 	validateInput(text, columns, position, truncationCharacter);
+	columns = Math.floor(columns);
 	if (columns < 1) return "";
 	const length = stringWidth(text);
 	if (length <= columns) return text;
-	if (columns === 1) return truncationCharacter;
+	const truncationWidth = stringWidth(truncationCharacter);
+	if (truncationWidth >= columns) return sliceAnsi(truncationCharacter, 0, columns);
 	const visibleColumns = preferTruncationOnSpace ? getVisibleColumns(text) : void 0;
 	const ANSI = {
 		ESC: 27,
 		LEFT_BRACKET: 91,
 		LETTER_M: 109
 	};
-	const isSgrParameter = (code) => code >= 48 && code <= 57 || code === 59;
+	const isSgrParameter = (code) => code >= 48 && code <= 57 || code === 58 || code === 59;
 	function leadingSgrSpanEndIndex(string) {
 		let index = 0;
 		while (index + 2 < string.length && string.codePointAt(index) === ANSI.ESC && string.codePointAt(index + 1) === ANSI.LEFT_BRACKET) {
@@ -23915,32 +23916,35 @@ function cliTruncate(text, columns, options = {}) {
 		const end = leadingSgrSpanEndIndex(visible);
 		return end === 0 ? prefix + visible : visible.slice(0, end) + prefix + visible.slice(end);
 	}
-	if (position === "start") {
-		if (preferTruncationOnSpace) {
-			const right = sliceAnsi(text, getIndexAfterSpaces(visibleColumns, getIndexOfNearestSpace(visibleColumns, length - columns + stringWidth(truncationCharacter), true)), length);
-			return prependWithInheritedStyleFromStart(truncationCharacter, right);
-		}
-		if (space) truncationCharacter += " ";
-		const right = sliceAnsi(text, length - columns + stringWidth(truncationCharacter), length);
-		return prependWithInheritedStyleFromStart(truncationCharacter, right);
+	function sliceLeft(width) {
+		return sliceAnsi(text, 0, preferTruncationOnSpace ? getIndexOfNearestSpace(visibleColumns, width) : width);
 	}
-	if (position === "middle") {
-		if (space) {
-			truncationCharacter = ` ${truncationCharacter} `;
-			if (stringWidth(truncationCharacter) >= columns) truncationCharacter = truncationCharacter.trim();
-		}
-		const truncationWidth = stringWidth(truncationCharacter);
-		const half = Math.min(Math.floor(columns / 2), Math.max(0, columns - truncationWidth));
-		if (preferTruncationOnSpace) {
-			const spaceNearFirstBreakPoint = getIndexOfNearestSpace(visibleColumns, half);
-			const spaceNearSecondBreakPoint = getIndexOfNearestSpace(visibleColumns, length - (columns - half) + truncationWidth, true);
-			return sliceAnsi(text, 0, spaceNearFirstBreakPoint) + truncationCharacter + sliceAnsi(text, getIndexAfterSpaces(visibleColumns, spaceNearSecondBreakPoint), length);
-		}
-		return sliceAnsi(text, 0, half) + truncationCharacter + sliceAnsi(text, length - (columns - half) + truncationWidth, length);
+	function sliceRight(width) {
+		let start = length - width;
+		if (preferTruncationOnSpace) start = getIndexAfterSpaces(visibleColumns, getIndexOfNearestSpace(visibleColumns, start, true));
+		return sliceAnsi(text, start, length);
 	}
-	if (preferTruncationOnSpace) return appendWithInheritedStyleFromEnd(sliceAnsi(text, 0, getIndexOfNearestSpace(visibleColumns, columns - stringWidth(truncationCharacter))), truncationCharacter);
-	if (space) truncationCharacter = ` ${truncationCharacter}`;
-	return appendWithInheritedStyleFromEnd(sliceAnsi(text, 0, columns - stringWidth(truncationCharacter)), truncationCharacter);
+	function getSlices(available) {
+		if (position === "start") return ["", sliceRight(available)];
+		if (position === "end") return [sliceLeft(available), ""];
+		const half = Math.min(Math.floor(columns / 2), available);
+		return [sliceLeft(half), sliceRight(available - half)];
+	}
+	function truncate(marker) {
+		const hasPadding = marker !== truncationCharacter;
+		const available = columns - (hasPadding ? stringWidth(marker) : truncationWidth);
+		if (available < 1) return;
+		const [left, right] = getSlices(available);
+		if (hasPadding && stringWidth(stripAnsi(left + right).trim()) === 0) return;
+		if (position === "start") return prependWithInheritedStyleFromStart(marker, right);
+		return position === "end" ? appendWithInheritedStyleFromEnd(left, marker) : left + marker + right;
+	}
+	if (truncationCharacter !== "" && options.space) return truncate({
+		start: `${truncationCharacter} `,
+		middle: ` ${truncationCharacter} `,
+		end: ` ${truncationCharacter}`
+	}[position]) ?? truncate(truncationCharacter);
+	return truncate(truncationCharacter);
 }
 // node_modules/.pnpm/collapse-white-space@2.1.0/node_modules/collapse-white-space/index.js
 /**

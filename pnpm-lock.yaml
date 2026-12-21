@@ -202,10 +202,10 @@ importers:
         version: 0.13.11(typescript@7.0.2)(zod@4.6.7)
       '@vercel/connect':
         specifier: ^3.0.0
-        version: 3.0.3
+        version: 3.0.4
       cli-truncate:
         specifier: ^6.2.0
-        version: 6.2.0
+        version: 6.2.1
       collapse-white-space:
         specifier: ^2.1.0
         version: 2.1.0
@@ -1956,8 +1956,8 @@ packages:
     resolution: {integrity: sha512-aHF6cO0yruJlX3qAQ3PvPMmOE089gIeWCMFmfqSXOpFPtBaHkh8Tdf2+k7dFDW8qzjWNpG9i7vFNrsYO2m8ywA==}
     engines: {node: '>= 22'}
 
-  '@vercel/connect@3.0.3':
-    resolution: {integrity: sha512-ReYinGbu4MvTd5k8Kz51O0keIJGagXJ2IfgmADlIIQsZLQAUcggEMtUWsFzXqJAw9nu2g6HMycT7i2lZK0f8uw==}
+  '@vercel/connect@3.0.4':
+    resolution: {integrity: sha512-+hIWdvHHhIUthne5Q8o/FdcA7AiCeSrD9HOXvrZxnRt7p8cfb9CqlUdMUbBiF3mEM1cGR8cYOdxH3uOlTJSGyA==}
     engines: {node: '>= 22'}
     peerDependencies:
       '@ai-sdk/mcp': ^1 || ^2
@@ -1987,8 +1987,8 @@ packages:
     resolution: {integrity: sha512-Rwws1yZjVQvDpVJzHQPcAJdAVlhLOZIF4+nbhczKa+DXv013UD+mf8IYkKYyxaCjMgd/mhAD1w27fsyv7QwsTA==}
     engines: {node: '>= 22'}
 
-  '@vercel/oidc@6.0.3':
-    resolution: {integrity: sha512-fZ1vuZwhE7QKQgMJyyS4gb/cE8nWrQx1GdANKe6IoflYa0LwzC6PvUW2F3tWQkWMgKoEQ31ouZP6ZugBhKVsaA==}
+  '@vercel/oidc@6.0.4':
+    resolution: {integrity: sha512-hB5/ECra9GkJ4hVlw4aAglLe5B6HTMBcRAJqGUmWD3SoEuSksrKwjajAmnWguNPxMMioMuXN2H6rFlahV4AcaQ==}
     engines: {node: '>= 22'}
 
   '@vitest/coverage-v8@5.1.2':
@@ -2323,8 +2323,8 @@ packages:
   clean-git-ref@2.0.1:
     resolution: {integrity: sha512-bLSptAy2P0s6hU4PzuIMKmMJJSE6gLXGH1cntDu7bWJUksvuM+7ReOK61mozULErYvP6a15rnYl0zFDef+pyPw==}
 
-  cli-truncate@6.2.0:
-    resolution: {integrity: sha512-5uyZew3nYoDgyltqSI8OER6DuyecorYOSVDAXl9wQ9Y8Re/HaQ/5qP0HmTUOUQqmvtpB+mlsf1gG/FUS3U1gLQ==}
+  cli-truncate@6.2.1:
+    resolution: {integrity: sha512-9XyA3V3uYEqGN+KxWsa5fFnE6ONab9+nkyhUzJNRDMxZc13FHooOQYoJ41U/g2rlQoeHoOEGgk2qh0VRKR99TA==}
     engines: {node: '>=22'}
 
   clipanion@4.0.0-rc.4:
@@ -6422,16 +6422,16 @@ snapshots:
     dependencies:
       execa: 5.1.1
 
-  '@vercel/connect@3.0.3':
+  '@vercel/connect@3.0.4':
     dependencies:
-      '@vercel/oidc': 6.0.3
+      '@vercel/oidc': 6.0.4
       '@vercel/oidc-verify': 1.0.2
 
   '@vercel/oidc-verify@1.0.2':
     dependencies:
       jose: 5.10.0
 
-  '@vercel/oidc@6.0.3':
+  '@vercel/oidc@6.0.4':
     dependencies:
       '@vercel/cli-config': 0.6.1
       '@vercel/cli-exec': 2.0.2
@@ -6762,10 +6762,11 @@ snapshots:
 
   clean-git-ref@2.0.1: {}
 
-  cli-truncate@6.2.0:
+  cli-truncate@6.2.1:
     dependencies:
       slice-ansi: 10.0.1
       string-width: 8.3.0
+      strip-ansi: 7.2.0
 
   clipanion@4.0.0-rc.4(typanion@3.14.0):
     dependencies:
