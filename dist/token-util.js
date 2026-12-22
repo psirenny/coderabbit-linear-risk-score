@@ -5,7 +5,7 @@ function __require() {
 	__require = () => require;
 	return require;
 }
-// node_modules/.pnpm/@vercel+oidc@6.0.4/node_modules/@vercel/oidc/dist/token-error.js
+// node_modules/.pnpm/@vercel+oidc@6.0.5/node_modules/@vercel/oidc/dist/token-error.js
 var require_token_error = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -43,7 +43,7 @@ var require_token_error = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 	0 && (module.exports = { VercelOidcTokenError });
 }));
-// node_modules/.pnpm/@vercel+oidc@6.0.4/node_modules/@vercel/oidc/dist/auth-errors.js
+// node_modules/.pnpm/@vercel+oidc@6.0.5/node_modules/@vercel/oidc/dist/auth-errors.js
 var require_auth_errors = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -3067,7 +3067,7 @@ var require_paths = /* @__PURE__ */ __commonJSMin(((exports, module, this$1) => 
 		} catch {}
 	}
 }));
-// node_modules/.pnpm/@vercel+oidc@6.0.4/node_modules/@vercel/oidc/dist/cli-files.js
+// node_modules/.pnpm/@vercel+oidc@6.0.5/node_modules/@vercel/oidc/dist/cli-files.js
 var require_cli_files = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __create = Object.create;
 	var __defProp = Object.defineProperty;
@@ -3206,7 +3206,7 @@ var require_cli_files = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		writeAuthConfig
 	});
 }));
-// node_modules/.pnpm/@vercel+oidc@6.0.4/node_modules/@vercel/oidc/dist/token-io.js
+// node_modules/.pnpm/@vercel+oidc@6.0.5/node_modules/@vercel/oidc/dist/token-io.js
 var require_token_io = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __create = Object.create;
 	var __defProp = Object.defineProperty;
@@ -3273,7 +3273,7 @@ var require_token_io = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		getUserDataDir
 	});
 }));
-// node_modules/.pnpm/@vercel+oidc@6.0.4/node_modules/@vercel/oidc/dist/oauth.js
+// node_modules/.pnpm/@vercel+oidc@6.0.5/node_modules/@vercel/oidc/dist/oauth.js
 var require_oauth = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -3348,7 +3348,7 @@ var require_oauth = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		refreshTokenRequest
 	});
 }));
-// node_modules/.pnpm/@vercel+oidc@6.0.4/node_modules/@vercel/oidc/dist/token-util.js
+// node_modules/.pnpm/@vercel+oidc@6.0.5/node_modules/@vercel/oidc/dist/token-util.js
 var require_token_util = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __create = Object.create;
 	var __defProp = Object.defineProperty;

@@ -1,6 +1,6 @@
 import { t as __commonJSMin } from "./rolldown-runtime.js";
 import { a as require_token_error, n as require_cli_files, r as require_dist, t as require_token_util } from "./token-util.js";
-// node_modules/.pnpm/@vercel+oidc@6.0.4/node_modules/@vercel/oidc/dist/token.js
+// node_modules/.pnpm/@vercel+oidc@6.0.5/node_modules/@vercel/oidc/dist/token.js
 var require_token = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;

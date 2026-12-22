@@ -8,14 +8,58 @@ function __require() {
 	__require = () => require;
 	return require;
 }
-// node_modules/.pnpm/@vercel+connect@3.0.4/node_modules/@vercel/connect/dist/internal/request-scope.js
+// node_modules/.pnpm/@vercel+connect@3.0.5/node_modules/@vercel/connect/dist/internal/request-scope.js
 function withRequestScope(endpoint, options) {
 	const url = new URL(endpoint);
 	if (options?.teamId !== void 0) url.searchParams.set("teamId", options.teamId);
 	if (options?.orgId !== void 0) url.searchParams.set("orgId", options.orgId);
 	return url.toString();
 }
-// node_modules/.pnpm/@vercel+oidc@6.0.4/node_modules/@vercel/oidc/dist/version.js
+// node_modules/.pnpm/@vercel+oidc@6.0.5/node_modules/@vercel/oidc/dist/until-aborted.js
+var require_until_aborted = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	var __defProp = Object.defineProperty;
+	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+	var __getOwnPropNames = Object.getOwnPropertyNames;
+	var __hasOwnProp = Object.prototype.hasOwnProperty;
+	var __export = (target, all) => {
+		for (var name in all) __defProp(target, name, {
+			get: all[name],
+			enumerable: true
+		});
+	};
+	var __copyProps = (to, from, except, desc) => {
+		if (from && typeof from === "object" || typeof from === "function") {
+			for (let key of __getOwnPropNames(from)) if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
+				get: () => from[key],
+				enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+			});
+		}
+		return to;
+	};
+	var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+	var until_aborted_exports = {};
+	__export(until_aborted_exports, { untilAborted: () => untilAborted });
+	module.exports = __toCommonJS(until_aborted_exports);
+	function untilAborted(promise, signal) {
+		return new Promise((resolve, reject) => {
+			const onAbort = () => reject(signal.reason);
+			if (signal.aborted) {
+				onAbort();
+				return;
+			}
+			signal.addEventListener("abort", onAbort, { once: true });
+			promise.then((value) => {
+				signal.removeEventListener("abort", onAbort);
+				resolve(value);
+			}, (error) => {
+				signal.removeEventListener("abort", onAbort);
+				reject(error);
+			});
+		});
+	}
+	0 && (module.exports = { untilAborted });
+}));
+// node_modules/.pnpm/@vercel+oidc@6.0.5/node_modules/@vercel/oidc/dist/version.js
 var require_version = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -40,10 +84,10 @@ var require_version = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var version_exports = {};
 	__export(version_exports, { version: () => version });
 	module.exports = __toCommonJS(version_exports);
-	const version = "6.0.4";
+	const version = "6.0.5";
 	0 && (module.exports = { version });
 }));
-// node_modules/.pnpm/@vercel+oidc@6.0.4/node_modules/@vercel/oidc/dist/exchange-vercel-oidc-token.js
+// node_modules/.pnpm/@vercel+oidc@6.0.5/node_modules/@vercel/oidc/dist/exchange-vercel-oidc-token.js
 var require_exchange_vercel_oidc_token = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -66,8 +110,12 @@ var require_exchange_vercel_oidc_token = /* @__PURE__ */ __commonJSMin(((exports
 	};
 	var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 	var exchange_vercel_oidc_token_exports = {};
-	__export(exchange_vercel_oidc_token_exports, { exchangeVercelOidcToken: () => exchangeVercelOidcToken });
+	__export(exchange_vercel_oidc_token_exports, {
+		exchangePlatformVercelOidcToken: () => exchangePlatformVercelOidcToken,
+		exchangeVercelOidcToken: () => exchangeVercelOidcToken
+	});
 	module.exports = __toCommonJS(exchange_vercel_oidc_token_exports);
+	var import_until_aborted = require_until_aborted();
 	var import_version = require_version();
 	var TokenCache = class {
 		constructor(maxEntries) {
@@ -75,8 +123,8 @@ var require_exchange_vercel_oidc_token = /* @__PURE__ */ __commonJSMin(((exports
 			this.entries = /* @__PURE__ */ new Map();
 		}
 		/**
-		* Returns a cached token for the key when present and unexpired, refreshing
-		* its recency for LRU eviction. Expired entries are removed on access.
+		* Returns the entry for the key when present and unexpired, refreshing its
+		* recency for LRU eviction. Expired entries are removed on access.
 		*/
 		get(key) {
 			const entry = this.entries.get(key);
@@ -87,18 +135,15 @@ var require_exchange_vercel_oidc_token = /* @__PURE__ */ __commonJSMin(((exports
 			}
 			this.entries.delete(key);
 			this.entries.set(key, entry);
-			return entry.token;
+			return entry;
 		}
 		/**
-		* Stores a token under the key and evicts the least-recently-used entries
+		* Stores an entry under the key and evicts the least-recently-used entries
 		* once the cache exceeds its size limit.
 		*/
-		set({ key, token, expiresAt }) {
+		set(key, entry) {
 			this.entries.delete(key);
-			this.entries.set(key, {
-				token,
-				expiresAt
-			});
+			this.entries.set(key, entry);
 			while (this.entries.size > this.maxEntries) {
 				const oldest = this.entries.keys().next().value;
 				if (oldest === void 0) break;
@@ -107,53 +152,123 @@ var require_exchange_vercel_oidc_token = /* @__PURE__ */ __commonJSMin(((exports
 		}
 	};
 	const tokenCache = new TokenCache(1e3);
-	async function getCacheKey(options) {
+	async function getCacheKey(source, options) {
 		const input = JSON.stringify([
-			options.token,
+			source,
 			options.audience,
 			options.jti
 		]);
 		const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
 		return Array.from(new Uint8Array(digest)).map((byte) => byte.toString(16).padStart(2, "0")).join("");
 	}
+	const REFRESH_MARGIN_MS = 36e5;
+	const REFRESH_JITTER_MS = 3e5;
+	const MIN_REMAINING_MS = 3e5;
+	const RATE_LIMIT_RETRIES = 3;
+	const RETRY_DELAY_MS = 3500;
+	const RETRY_JITTER_MS = 1500;
+	const REFRESH_RETRY_DELAY_MS = 5e3;
+	const MAX_REFRESH_RETRY_DELAY_MS = 3e4;
+	const inFlight = /* @__PURE__ */ new Map();
 	async function exchangeVercelOidcToken(options) {
-		const cacheKey = await getCacheKey(options);
-		if (!options.skipCache) {
-			const cached = tokenCache.get(cacheKey);
-			if (cached !== void 0) return cached;
-		}
-		const response = await fetch("https://oidc.vercel.com/~token", {
-			method: "POST",
-			headers: {
-				"Content-Type": "application/json",
-				Accept: "application/json",
-				"User-Agent": `@vercel/oidc@${import_version.version}`
-			},
-			body: JSON.stringify({
-				token: options.token,
-				aud: options.audience,
-				...options.jti ? { jti: options.jti } : void 0
-			})
-		});
-		if (!response.ok) throw new Error(`Failed to exchange token: ${await readErrorMessage(response)}`);
-		let data;
+		return exchange(options, void 0, 0);
+	}
+	async function exchangePlatformVercelOidcToken(options) {
+		return exchange(options, readPlatformToken(options.token), Math.max(MIN_REMAINING_MS, options.expirationBufferMs ?? 0));
+	}
+	function readPlatformToken(token) {
 		try {
-			data = await response.json();
-		} catch (_error) {
-			throw new Error("Failed to exchange token: response was not valid JSON");
+			const payload = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+			const { iat, nbf, exp, ...claims } = JSON.parse(atob(payload));
+			if (typeof exp === "number") return {
+				claims: JSON.stringify(claims),
+				expiresAt: exp * 1e3
+			};
+		} catch (_error) {}
+	}
+	async function exchange(options, platform, minRemainingMs) {
+		if (options.signal?.aborted) throw options.signal.reason;
+		const cacheKey = await getCacheKey(platform === void 0 ? `token:${options.token}` : `claims:${platform.claims}`, options);
+		const cached = options.skipCache ? void 0 : tokenCache.get(cacheKey);
+		if (cached !== void 0) {
+			if (platform === void 0 || cached.expiresAt >= platform.expiresAt) return cached.token;
+			const now = Date.now();
+			if (cached.expiresAt - now >= minRemainingMs) {
+				if (now >= cached.refreshAt) exchangeShared(cacheKey, options);
+				return cached.token;
+			}
 		}
-		if (!data || typeof data !== "object" || !("token" in data) || typeof data.token !== "string") throw new Error("Failed to exchange token: response did not contain a token");
-		const { token } = data;
-		const expiry = "expiry" in data && typeof data.expiry === "number" ? data.expiry : void 0;
-		if (expiry !== void 0) {
-			const expiresAt = expiry * 1e3;
-			if (expiresAt > Date.now()) tokenCache.set({
-				key: cacheKey,
-				token,
-				expiresAt
+		const request = exchangeShared(cacheKey, options);
+		return options.signal ? (0, import_until_aborted.untilAborted)(request, options.signal) : request;
+	}
+	function exchangeShared(cacheKey, options) {
+		let request = inFlight.get(cacheKey);
+		if (request === void 0) {
+			request = requestExchange(options).then(({ token, expiry }) => {
+				const expiresAt = (expiry ?? 0) * 1e3;
+				if (expiresAt > Date.now()) {
+					const refreshAt = expiresAt - REFRESH_MARGIN_MS - Math.random() * REFRESH_JITTER_MS;
+					tokenCache.set(cacheKey, {
+						token,
+						expiresAt,
+						refreshAt,
+						failures: 0
+					});
+				}
+				return token;
+			}, (error) => {
+				const cached = tokenCache.get(cacheKey);
+				if (cached !== void 0) {
+					cached.failures += 1;
+					cached.refreshAt = Date.now() + getRefreshRetryDelayMs(cached.failures);
+				}
+				throw error;
+			}).finally(() => {
+				inFlight.delete(cacheKey);
 			});
+			request.catch(() => {});
+			inFlight.set(cacheKey, request);
 		}
-		return token;
+		return request;
+	}
+	function getRefreshRetryDelayMs(failures) {
+		return Math.min(REFRESH_RETRY_DELAY_MS * 2 ** (failures - 1), MAX_REFRESH_RETRY_DELAY_MS) * (.5 + Math.random());
+	}
+	async function requestExchange(options) {
+		for (let attempt = 0;; attempt++) {
+			const response = await fetch("https://oidc.vercel.com/~token", {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+					Accept: "application/json",
+					"User-Agent": `@vercel/oidc@${import_version.version}`
+				},
+				body: JSON.stringify({
+					token: options.token,
+					aud: options.audience,
+					...options.jti ? { jti: options.jti } : void 0
+				})
+			});
+			if (response.status === 429 && attempt < RATE_LIMIT_RETRIES) {
+				await response.body?.cancel().catch(() => {});
+				const delay = RETRY_DELAY_MS + Math.random() * RETRY_JITTER_MS;
+				await new Promise((resolve) => setTimeout(resolve, delay));
+				continue;
+			}
+			if (!response.ok) throw new Error(`Failed to exchange token: ${await readErrorMessage(response)}`);
+			let data;
+			try {
+				data = await response.json();
+			} catch (_error) {
+				throw new Error("Failed to exchange token: response was not valid JSON");
+			}
+			if (!data || typeof data !== "object" || !("token" in data) || typeof data.token !== "string") throw new Error("Failed to exchange token: response did not contain a token");
+			const expiry = "expiry" in data && typeof data.expiry === "number" ? data.expiry : void 0;
+			return {
+				token: data.token,
+				expiry
+			};
+		}
 	}
 	async function readErrorMessage(response) {
 		try {
@@ -162,9 +277,12 @@ var require_exchange_vercel_oidc_token = /* @__PURE__ */ __commonJSMin(((exports
 		} catch (_error) {}
 		return response.statusText || `HTTP ${response.status}`;
 	}
-	0 && (module.exports = { exchangeVercelOidcToken });
+	0 && (module.exports = {
+		exchangePlatformVercelOidcToken,
+		exchangeVercelOidcToken
+	});
 }));
-// node_modules/.pnpm/@vercel+oidc@6.0.4/node_modules/@vercel/oidc/dist/get-context.js
+// node_modules/.pnpm/@vercel+oidc@6.0.5/node_modules/@vercel/oidc/dist/get-context.js
 var require_get_context = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -201,7 +319,7 @@ var require_get_context = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		getContext
 	});
 }));
-// node_modules/.pnpm/@vercel+oidc@6.0.4/node_modules/@vercel/oidc/dist/get-vercel-oidc-token-sync.js
+// node_modules/.pnpm/@vercel+oidc@6.0.5/node_modules/@vercel/oidc/dist/get-vercel-oidc-token-sync.js
 var require_get_vercel_oidc_token_sync = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -234,7 +352,7 @@ var require_get_vercel_oidc_token_sync = /* @__PURE__ */ __commonJSMin(((exports
 	}
 	0 && (module.exports = { getVercelOidcTokenSync });
 }));
-// node_modules/.pnpm/@vercel+oidc@6.0.4/node_modules/@vercel/oidc/dist/get-vercel-oidc-token-with-refresh.js
+// node_modules/.pnpm/@vercel+oidc@6.0.5/node_modules/@vercel/oidc/dist/get-vercel-oidc-token-with-refresh.js
 var require_get_vercel_oidc_token_with_refresh = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -286,11 +404,13 @@ ${error.message}`;
 			if (message) throw new import_token_error.VercelOidcTokenError(message);
 			throw error;
 		}
-		if (options?.audience) token = await (0, import_exchange_vercel_oidc_token.exchangeVercelOidcToken)({
+		if (options?.audience) token = await (0, import_exchange_vercel_oidc_token.exchangePlatformVercelOidcToken)({
 			token,
 			audience: options.audience,
 			jti: options.jti,
-			skipCache: options.skipCache
+			skipCache: options.skipCache,
+			signal: options.signal,
+			expirationBufferMs: options.expirationBufferMs
 		});
 		return token;
 	}
@@ -303,7 +423,7 @@ ${error.message}`;
 	}
 	0 && (module.exports = { getVercelOidcToken });
 }));
-// node_modules/.pnpm/@vercel+oidc@6.0.4/node_modules/@vercel/oidc/dist/create-vercel-app-token-provider.js
+// node_modules/.pnpm/@vercel+oidc@6.0.5/node_modules/@vercel/oidc/dist/create-vercel-app-token-provider.js
 var require_create_vercel_app_token_provider = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -332,6 +452,7 @@ var require_create_vercel_app_token_provider = /* @__PURE__ */ __commonJSMin(((e
 	});
 	module.exports = __toCommonJS(create_vercel_app_token_provider_exports);
 	var import_auth_errors = require_auth_errors();
+	var import_until_aborted = require_until_aborted();
 	var import_version = require_version();
 	const TOKEN_ENDPOINT = "https://api.vercel.com/login/oauth/token";
 	const OIDC_BEARER_ASSERTION_TYPE = "urn:vercel:params:oauth:client-assertion-type:oidc-bearer";
@@ -355,7 +476,7 @@ var require_create_vercel_app_token_provider = /* @__PURE__ */ __commonJSMin(((e
 		async function getNewToken() {
 			try {
 				const signal = AbortSignal.timeout(REQUEST_TIMEOUT_MS);
-				const auth = options.clientSecret !== void 0 ? { clientSecret: options.clientSecret } : { oidcToken: await untilAborted(readOidcToken(options.oidcToken), signal) };
+				const auth = options.clientSecret !== void 0 ? { clientSecret: options.clientSecret } : { oidcToken: await (0, import_until_aborted.untilAborted)(readOidcToken(options.oidcToken), signal) };
 				const requestedAt = Date.now();
 				const { accessToken, expiresIn } = await requestVercelAppToken({
 					clientId,
@@ -430,23 +551,6 @@ var require_create_vercel_app_token_provider = /* @__PURE__ */ __commonJSMin(((e
 		} catch {
 			return;
 		}
-	}
-	function untilAborted(promise, signal) {
-		return new Promise((resolve, reject) => {
-			const onAbort = () => reject(signal.reason);
-			if (signal.aborted) {
-				onAbort();
-				return;
-			}
-			signal.addEventListener("abort", onAbort, { once: true });
-			promise.then((value) => {
-				signal.removeEventListener("abort", onAbort);
-				resolve(value);
-			}, (error) => {
-				signal.removeEventListener("abort", onAbort);
-				reject(error);
-			});
-		});
 	}
 	function waitAtMost(promise, ms, fallback) {
 		return new Promise((resolve, reject) => {
@@ -526,8 +630,8 @@ var require_create_vercel_app_token_provider = /* @__PURE__ */ __commonJSMin(((e
 		createVercelAppTokenProvider
 	});
 }));
-// node_modules/.pnpm/@vercel+oidc@6.0.4/node_modules/@vercel/oidc/dist/oidc-token-from-file.js
-var require_oidc_token_from_file = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// node_modules/.pnpm/@vercel+oidc@6.0.5/node_modules/@vercel/oidc/dist/oidc-token-file.js
+var require_oidc_token_file = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 	var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -548,9 +652,9 @@ var require_oidc_token_from_file = /* @__PURE__ */ __commonJSMin(((exports, modu
 		return to;
 	};
 	var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
-	var oidc_token_from_file_exports = {};
-	__export(oidc_token_from_file_exports, { oidcTokenFromFile: () => oidcTokenFromFile });
-	module.exports = __toCommonJS(oidc_token_from_file_exports);
+	var oidc_token_file_exports = {};
+	__export(oidc_token_file_exports, { oidcTokenFromFile: () => oidcTokenFromFile });
+	module.exports = __toCommonJS(oidc_token_file_exports);
 	var import_promises = (/* @__PURE__ */ __require())("node:fs/promises");
 	var import_auth_errors = require_auth_errors();
 	function oidcTokenFromFile(filePath) {
@@ -570,7 +674,7 @@ var require_oidc_token_from_file = /* @__PURE__ */ __commonJSMin(((exports, modu
 	}
 	0 && (module.exports = { oidcTokenFromFile });
 }));
-// node_modules/.pnpm/@vercel+connect@3.0.4/node_modules/@vercel/connect/dist/internal/auth-headers.js
+// node_modules/.pnpm/@vercel+connect@3.0.5/node_modules/@vercel/connect/dist/internal/auth-headers.js
 var import_dist$1 = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -604,7 +708,7 @@ var import_dist$1 = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
 		getVercelOidcToken: () => import_get_vercel_oidc_token_with_refresh.getVercelOidcToken,
 		getVercelOidcTokenSync: () => import_get_vercel_oidc_token_sync.getVercelOidcTokenSync,
 		getVercelToken: () => import_token_util.getVercelToken,
-		oidcTokenFromFile: () => import_oidc_token_from_file.oidcTokenFromFile
+		oidcTokenFromFile: () => import_oidc_token_file.oidcTokenFromFile
 	});
 	module.exports = __toCommonJS(src_exports);
 	var import_get_vercel_oidc_token_with_refresh = require_get_vercel_oidc_token_with_refresh();
@@ -614,7 +718,7 @@ var import_dist$1 = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var import_exchange_vercel_oidc_token = require_exchange_vercel_oidc_token();
 	var import_token_util = require_token_util();
 	var import_create_vercel_app_token_provider = require_create_vercel_app_token_provider();
-	var import_oidc_token_from_file = require_oidc_token_from_file();
+	var import_oidc_token_file = require_oidc_token_file();
 	0 && (module.exports = {
 		AccessTokenMissingError,
 		RefreshAccessTokenFailedError,
@@ -725,12 +829,12 @@ function iatOf(proof) {
 		return;
 	}
 }
-// node_modules/.pnpm/@vercel+connect@3.0.4/node_modules/@vercel/connect/dist/internal/env.js
+// node_modules/.pnpm/@vercel+connect@3.0.5/node_modules/@vercel/connect/dist/internal/env.js
 function readNonEmptyEnv(name) {
 	const value = typeof process === "undefined" ? void 0 : process.env?.[name]?.trim();
 	return value === void 0 || value.length === 0 ? void 0 : value;
 }
-// node_modules/.pnpm/@vercel+connect@3.0.4/node_modules/@vercel/connect/dist/internal/base-url.js
+// node_modules/.pnpm/@vercel+connect@3.0.5/node_modules/@vercel/connect/dist/internal/base-url.js
 /** Base URL for the Vercel API when no region is available. */
 const API_BASE_URL = "https://api.vercel.com";
 /**
@@ -742,7 +846,7 @@ function resolveBaseUrl({ region } = {}) {
 	const resolved = region ?? readNonEmptyEnv("VERCEL_REGION");
 	return resolved ? `https://api-${resolved}.vercel.com` : API_BASE_URL;
 }
-// node_modules/.pnpm/@vercel+connect@3.0.4/node_modules/@vercel/connect/dist/internal/normalize-token-params.js
+// node_modules/.pnpm/@vercel+connect@3.0.5/node_modules/@vercel/connect/dist/internal/normalize-token-params.js
 function normalizeTokenSubject(subject) {
 	if (!subject) return subject;
 	if ((subject.type === void 0 || subject.type === "token") && typeof subject.token === "string") return {
@@ -763,7 +867,7 @@ function normalizeTokenParams(params) {
 		...validityBufferMs !== void 0 && { validityBufferMs }
 	};
 }
-// node_modules/.pnpm/@vercel+connect@3.0.4/node_modules/@vercel/connect/dist/token.js
+// node_modules/.pnpm/@vercel+connect@3.0.5/node_modules/@vercel/connect/dist/token.js
 var ConnectError = class extends Error {
 	code;
 	status;
@@ -1039,7 +1143,7 @@ function vendorPayload(error) {
 function isRecord(value) {
 	return typeof value === "object" && value !== null && !Array.isArray(value);
 }
-// node_modules/.pnpm/@vercel+connect@3.0.4/node_modules/@vercel/connect/dist/connector.js
+// node_modules/.pnpm/@vercel+connect@3.0.5/node_modules/@vercel/connect/dist/connector.js
 /**
 * Fetch a connector's metadata from Vercel Connect.
 *
@@ -4754,7 +4858,7 @@ var require_verify_vercel_oidc_token = /* @__PURE__ */ __commonJSMin(((exports, 
 	}
 	0 && (module.exports = { verifyVercelOidcToken });
 }));
-// node_modules/.pnpm/@vercel+connect@3.0.4/node_modules/@vercel/connect/dist/chat/webhook-verifier.js
+// node_modules/.pnpm/@vercel+connect@3.0.5/node_modules/@vercel/connect/dist/chat/webhook-verifier.js
 var import_dist = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
