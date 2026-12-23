@@ -1,4 +1,4 @@
-import { t as __commonJSMin } from "./rolldown-runtime.js";
+import { __commonJSMin } from "./rolldown-runtime.js";
 import { createRequire as __createRequire } from "node:module";
 function __require() {
 	const require = __createRequire(import.meta.url);
@@ -279,9 +279,7 @@ var require_mode = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		var myGid = options.gid !== void 0 ? options.gid : process.getgid && process.getgid();
 		var u = parseInt("100", 8);
 		var g = parseInt("010", 8);
-		var o = parseInt("001", 8);
-		var ug = u | g;
-		return mod & o || mod & g && gid === myGid || mod & u && uid === myUid || mod & ug && myUid === 0;
+		return mod & parseInt("001", 8) || mod & g && gid === myGid || mod & u && uid === myUid || mod & 72 && myUid === 0;
 	}
 }));
 // node_modules/.pnpm/isexe@2.0.0/node_modules/isexe/index.js
@@ -3541,4 +3539,4 @@ ${stderr}`.trim();
 		saveToken
 	});
 }));
-export { require_token_error as a, require_auth_errors as i, require_cli_files as n, require_dist as r, require_token_util as t };
+export { require_auth_errors, require_cli_files, require_dist, require_token_error, require_token_util };

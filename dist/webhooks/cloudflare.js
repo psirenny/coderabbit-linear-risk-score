@@ -1,4 +1,4 @@
-import { n as receiveGitHubWebhook } from "../src.js";
+import { receiveGitHubWebhook } from "../src.js";
 // src/webhooks/cloudflare.ts
 /* v8 ignore file */
 const handler = { fetch: receiveGitHubWebhook };
