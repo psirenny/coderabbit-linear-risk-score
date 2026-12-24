@@ -1,5 +1,94 @@
 # coderabbit-linear-risk-score
 
+## 1.3.2
+
+### Patch Changes
+
+- [#42](https://github.com/psirenny/coderabbit-linear-risk-score/pull/42)
+  [`eafb351`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/eafb351e02c4122174d8fb0d5a79b54bf73aab40)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [renovate](https://github.com/renovatebot/renovate) from `45.44.5` to `45.45.3`.
+
+- [#42](https://github.com/psirenny/coderabbit-linear-risk-score/pull/42)
+  [`eafb351`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/eafb351e02c4122174d8fb0d5a79b54bf73aab40)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [miniflare](https://github.com/cloudflare/workers-sdk) from `5.20261216.0` to `5.20261217.0`.
+
+- [#34](https://github.com/psirenny/coderabbit-linear-risk-score/pull/34)
+  [`4a6ff1e`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/4a6ff1e41a1231e651fddfde8a6cc9ce8d09c766)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [renovate](https://github.com/renovatebot/renovate) from `45.39.1` to `45.41.3`.
+
+- [#34](https://github.com/psirenny/coderabbit-linear-risk-score/pull/34)
+  [`4a6ff1e`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/4a6ff1e41a1231e651fddfde8a6cc9ce8d09c766)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [miniflare](https://github.com/cloudflare/workers-sdk) from `5.20261210.1` to `5.20261216.0`.
+
+- [#37](https://github.com/psirenny/coderabbit-linear-risk-score/pull/37)
+  [`6e55872`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/6e55872c54858721128c24509f8e5e17e12eab6c)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2) from `0.24.2` to `0.25.0`.
+
+- [#37](https://github.com/psirenny/coderabbit-linear-risk-score/pull/37)
+  [`6e55872`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/6e55872c54858721128c24509f8e5e17e12eab6c)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated [tsdown](https://github.com/rolldown/tsdown)
+  from `0.23.10` to `0.23.11`.
+
+- [#36](https://github.com/psirenny/coderabbit-linear-risk-score/pull/36)
+  [`289a560`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/289a560309d179ca1db34642913f57715c5fcb1b)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [@vercel/connect](https://github.com/vercel/vercel) from `3.0.4` to `3.0.5`.
+
+- [#39](https://github.com/psirenny/coderabbit-linear-risk-score/pull/39)
+  [`85717cf`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/85717cf3f780b63c0e94c5735087f4297b533d99)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [renovate-changesets](https://github.com/psirenny/renovate-changesets) from `1.1.1` to `1.1.2`.
+
+- [#34](https://github.com/psirenny/coderabbit-linear-risk-score/pull/34)
+  [`4a6ff1e`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/4a6ff1e41a1231e651fddfde8a6cc9ce8d09c766)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [typescript](https://github.com/microsoft/TypeScript) from `7.0.2` to `7.1.2`.
+
+- [#34](https://github.com/psirenny/coderabbit-linear-risk-score/pull/34)
+  [`4a6ff1e`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/4a6ff1e41a1231e651fddfde8a6cc9ce8d09c766)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated `oxlint-tsgolint` from `7.0.2009` to
+  `7.1.2000`.
+
+- [#33](https://github.com/psirenny/coderabbit-linear-risk-score/pull/33)
+  [`6b37211`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/6b372117c5d061188dc62d82d17605b5e114b51a)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [cli-truncate](https://github.com/sindresorhus/cli-truncate) from `6.2.0` to `6.2.1`.
+
+- [#33](https://github.com/psirenny/coderabbit-linear-risk-score/pull/33)
+  [`6b37211`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/6b372117c5d061188dc62d82d17605b5e114b51a)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [@vercel/connect](https://github.com/vercel/vercel) from `3.0.3` to `3.0.4`.
+
+- [#39](https://github.com/psirenny/coderabbit-linear-risk-score/pull/39)
+  [`85717cf`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/85717cf3f780b63c0e94c5735087f4297b533d99)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [renovate](https://github.com/renovatebot/renovate) from `45.44.4` to `45.44.5`.
+
+- [#37](https://github.com/psirenny/coderabbit-linear-risk-score/pull/37)
+  [`6e55872`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/6e55872c54858721128c24509f8e5e17e12eab6c)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [renovate](https://github.com/renovatebot/renovate) from `45.41.3` to `45.44.4`.
+
+- [#34](https://github.com/psirenny/coderabbit-linear-risk-score/pull/34)
+  [`4a6ff1e`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/4a6ff1e41a1231e651fddfde8a6cc9ce8d09c766)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated [pnpm](https://github.com/pnpm/pnpm) from
+  `12.30.0` to `12.30.1`.
+
+- [#38](https://github.com/psirenny/coderabbit-linear-risk-score/pull/38)
+  [`efd73d7`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/efd73d7ba49ee427a9b83ab82b1b1ee5a4b80e02)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [@vercel/connect](https://github.com/vercel/vercel) from `3.0.5` to `3.0.6`.
+
+- [#42](https://github.com/psirenny/coderabbit-linear-risk-score/pull/42)
+  [`eafb351`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/eafb351e02c4122174d8fb0d5a79b54bf73aab40)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated [vite](https://github.com/vitejs/vite) from
+  `8.4.4` to `8.4.5`.
+
 ## 1.3.1
 
 ### Patch Changes
