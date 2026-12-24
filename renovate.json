@@ -46,9 +46,9 @@
       "matchUpdateTypes": ["bump", "digest", "minor", "patch", "pin", "pinDigest", "replacement", "rollback"]
     },
     {
-      "description": "Leave the actions in gh-aw’s compiled workflows alone, because `gh aw compile` generates them.",
+      "description": "Ignore generated files.",
       "enabled": false,
-      "matchFileNames": [".github/workflows/*.lock.yml"]
+      "matchFileNames": ["**/*.lock.yml"]
     }
   ],
   "platformAutomerge": true,
