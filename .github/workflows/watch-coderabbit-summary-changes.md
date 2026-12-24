@@ -3,6 +3,13 @@ description: Every month, check that the action still reads CodeRabbit’s summa
 engine:
   id: claude
   model: claude-opus-5-5
+  auth:
+    type: github-oidc
+    provider: anthropic
+    federation-rule-id: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+    organization-id: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+    service-account-id: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+    workspace-id: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
 max-turns: 60
 on:
   schedule:
@@ -10,6 +17,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  id-token: write
 safe-outputs:
   create-issue:
     close-older-issues: true
