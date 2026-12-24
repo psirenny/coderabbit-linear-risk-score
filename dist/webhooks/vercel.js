@@ -8,14 +8,14 @@ function __require() {
 	__require = () => require;
 	return require;
 }
-// node_modules/.pnpm/@vercel+connect@3.0.5/node_modules/@vercel/connect/dist/internal/request-scope.js
+// node_modules/.pnpm/@vercel+connect@3.0.6/node_modules/@vercel/connect/dist/internal/request-scope.js
 function withRequestScope(endpoint, options) {
 	const url = new URL(endpoint);
 	if (options?.teamId !== void 0) url.searchParams.set("teamId", options.teamId);
 	if (options?.orgId !== void 0) url.searchParams.set("orgId", options.orgId);
 	return url.toString();
 }
-// node_modules/.pnpm/@vercel+oidc@6.0.5/node_modules/@vercel/oidc/dist/until-aborted.js
+// node_modules/.pnpm/@vercel+oidc@6.0.6/node_modules/@vercel/oidc/dist/until-aborted.js
 var require_until_aborted = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -59,7 +59,7 @@ var require_until_aborted = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 	}
 	0 && (module.exports = { untilAborted });
 }));
-// node_modules/.pnpm/@vercel+oidc@6.0.5/node_modules/@vercel/oidc/dist/version.js
+// node_modules/.pnpm/@vercel+oidc@6.0.6/node_modules/@vercel/oidc/dist/version.js
 var require_version = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -84,10 +84,10 @@ var require_version = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var version_exports = {};
 	__export(version_exports, { version: () => version });
 	module.exports = __toCommonJS(version_exports);
-	const version = "6.0.5";
+	const version = "6.0.6";
 	0 && (module.exports = { version });
 }));
-// node_modules/.pnpm/@vercel+oidc@6.0.5/node_modules/@vercel/oidc/dist/exchange-vercel-oidc-token.js
+// node_modules/.pnpm/@vercel+oidc@6.0.6/node_modules/@vercel/oidc/dist/exchange-vercel-oidc-token.js
 var require_exchange_vercel_oidc_token = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -282,7 +282,7 @@ var require_exchange_vercel_oidc_token = /* @__PURE__ */ __commonJSMin(((exports
 		exchangeVercelOidcToken
 	});
 }));
-// node_modules/.pnpm/@vercel+oidc@6.0.5/node_modules/@vercel/oidc/dist/get-context.js
+// node_modules/.pnpm/@vercel+oidc@6.0.6/node_modules/@vercel/oidc/dist/get-context.js
 var require_get_context = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -319,7 +319,7 @@ var require_get_context = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		getContext
 	});
 }));
-// node_modules/.pnpm/@vercel+oidc@6.0.5/node_modules/@vercel/oidc/dist/get-vercel-oidc-token-sync.js
+// node_modules/.pnpm/@vercel+oidc@6.0.6/node_modules/@vercel/oidc/dist/get-vercel-oidc-token-sync.js
 var require_get_vercel_oidc_token_sync = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -352,7 +352,7 @@ var require_get_vercel_oidc_token_sync = /* @__PURE__ */ __commonJSMin(((exports
 	}
 	0 && (module.exports = { getVercelOidcTokenSync });
 }));
-// node_modules/.pnpm/@vercel+oidc@6.0.5/node_modules/@vercel/oidc/dist/get-vercel-oidc-token-with-refresh.js
+// node_modules/.pnpm/@vercel+oidc@6.0.6/node_modules/@vercel/oidc/dist/get-vercel-oidc-token-with-refresh.js
 var require_get_vercel_oidc_token_with_refresh = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -423,7 +423,7 @@ ${error.message}`;
 	}
 	0 && (module.exports = { getVercelOidcToken });
 }));
-// node_modules/.pnpm/@vercel+oidc@6.0.5/node_modules/@vercel/oidc/dist/create-vercel-app-token-provider.js
+// node_modules/.pnpm/@vercel+oidc@6.0.6/node_modules/@vercel/oidc/dist/create-vercel-app-token-provider.js
 var require_create_vercel_app_token_provider = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -630,7 +630,7 @@ var require_create_vercel_app_token_provider = /* @__PURE__ */ __commonJSMin(((e
 		createVercelAppTokenProvider
 	});
 }));
-// node_modules/.pnpm/@vercel+oidc@6.0.5/node_modules/@vercel/oidc/dist/oidc-token-file.js
+// node_modules/.pnpm/@vercel+oidc@6.0.6/node_modules/@vercel/oidc/dist/oidc-token-file.js
 var require_oidc_token_file = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -674,7 +674,7 @@ var require_oidc_token_file = /* @__PURE__ */ __commonJSMin(((exports, module) =
 	}
 	0 && (module.exports = { oidcTokenFromFile });
 }));
-// node_modules/.pnpm/@vercel+connect@3.0.5/node_modules/@vercel/connect/dist/internal/auth-headers.js
+// node_modules/.pnpm/@vercel+connect@3.0.6/node_modules/@vercel/connect/dist/internal/auth-headers.js
 var import_dist$1 = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -829,12 +829,12 @@ function iatOf(proof) {
 		return;
 	}
 }
-// node_modules/.pnpm/@vercel+connect@3.0.5/node_modules/@vercel/connect/dist/internal/env.js
+// node_modules/.pnpm/@vercel+connect@3.0.6/node_modules/@vercel/connect/dist/internal/env.js
 function readNonEmptyEnv(name) {
 	const value = typeof process === "undefined" ? void 0 : process.env?.[name]?.trim();
 	return value === void 0 || value.length === 0 ? void 0 : value;
 }
-// node_modules/.pnpm/@vercel+connect@3.0.5/node_modules/@vercel/connect/dist/internal/base-url.js
+// node_modules/.pnpm/@vercel+connect@3.0.6/node_modules/@vercel/connect/dist/internal/base-url.js
 /** Base URL for the Vercel API when no region is available. */
 const API_BASE_URL = "https://api.vercel.com";
 /**
@@ -846,7 +846,7 @@ function resolveBaseUrl({ region } = {}) {
 	const resolved = region ?? readNonEmptyEnv("VERCEL_REGION");
 	return resolved ? `https://api-${resolved}.vercel.com` : API_BASE_URL;
 }
-// node_modules/.pnpm/@vercel+connect@3.0.5/node_modules/@vercel/connect/dist/internal/normalize-token-params.js
+// node_modules/.pnpm/@vercel+connect@3.0.6/node_modules/@vercel/connect/dist/internal/normalize-token-params.js
 function normalizeTokenSubject(subject) {
 	if (!subject) return subject;
 	if ((subject.type === void 0 || subject.type === "token") && typeof subject.token === "string") return {
@@ -867,7 +867,7 @@ function normalizeTokenParams(params) {
 		...validityBufferMs !== void 0 && { validityBufferMs }
 	};
 }
-// node_modules/.pnpm/@vercel+connect@3.0.5/node_modules/@vercel/connect/dist/token.js
+// node_modules/.pnpm/@vercel+connect@3.0.6/node_modules/@vercel/connect/dist/token.js
 var ConnectError = class extends Error {
 	code;
 	status;
@@ -1143,7 +1143,7 @@ function vendorPayload(error) {
 function isRecord(value) {
 	return typeof value === "object" && value !== null && !Array.isArray(value);
 }
-// node_modules/.pnpm/@vercel+connect@3.0.5/node_modules/@vercel/connect/dist/connector.js
+// node_modules/.pnpm/@vercel+connect@3.0.6/node_modules/@vercel/connect/dist/connector.js
 /**
 * Fetch a connector's metadata from Vercel Connect.
 *
@@ -4858,7 +4858,7 @@ var require_verify_vercel_oidc_token = /* @__PURE__ */ __commonJSMin(((exports, 
 	}
 	0 && (module.exports = { verifyVercelOidcToken });
 }));
-// node_modules/.pnpm/@vercel+connect@3.0.5/node_modules/@vercel/connect/dist/chat/webhook-verifier.js
+// node_modules/.pnpm/@vercel+connect@3.0.6/node_modules/@vercel/connect/dist/chat/webhook-verifier.js
 var import_dist = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var __defProp = Object.defineProperty;
 	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
