@@ -202,7 +202,7 @@ importers:
         version: 0.13.11(typescript@7.1.2)(zod@4.6.7)
       '@vercel/connect':
         specifier: ^3.0.0
-        version: 3.0.6
+        version: 3.0.7
       cli-truncate:
         specifier: ^6.2.0
         version: 6.2.1
@@ -217,7 +217,7 @@ importers:
         version: 4.0.0
       sentence-splitter:
         specifier: ^5.1.0
-        version: 5.1.0
+        version: 5.1.2
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -1955,15 +1955,15 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@vercel/cli-config@0.6.2':
-    resolution: {integrity: sha512-sP+ufZMu6n6b+ygKRqx7FVmx1LUOV6nJa/fLOwsSALLZrPOQNHMwKGcXEOQzmtQmc0YloNGKCwI2Ak8Ipl5uWA==}
+  '@vercel/cli-config@0.6.3':
+    resolution: {integrity: sha512-dnXAmYu1qQwAorYnPvD/8A1RwAabbwBlbd1PZv/xwuc/NG1k95DecHoQG/3VT0IMiPNuD00Y0IafNwPUGzWw7w==}
 
-  '@vercel/cli-exec@2.0.3':
-    resolution: {integrity: sha512-f/+6FjpGtKIOig5KMHDFnTQvXiSbH0xoTBPURBOmfGIzCzlmvZ4TOR8XRIXqSRobEvvEkKSU4qg/lx8ILauv8g==}
+  '@vercel/cli-exec@2.0.4':
+    resolution: {integrity: sha512-Fxduw9HQo3egHqXGwLKhHLFJDFpAyAqaCRVMo8X5iCqgeMvX6YUYVhXz9pelvGlnFi/izO0x8Bh8NyvBt3/qDw==}
     engines: {node: '>= 22'}
 
-  '@vercel/connect@3.0.6':
-    resolution: {integrity: sha512-YbiaImv/mepAvkfwXkNy6huHz0HtxwpQPfcswp62rsRMmyPS8hBI+xe9ga5wkhGYy8mDUV9+o7N5L4Y4JyKVgQ==}
+  '@vercel/connect@3.0.7':
+    resolution: {integrity: sha512-n1HNUvCZS5Em0aMndNzW5n/489I5Lj7wcIYd91H164qrnyQwHOevNNKnH6qCwY3Mhc7bbLOTwysubSfqP2hd2g==}
     engines: {node: '>= 22'}
     peerDependencies:
       '@ai-sdk/mcp': ^1 || ^2
@@ -1993,8 +1993,8 @@ packages:
     resolution: {integrity: sha512-Rwws1yZjVQvDpVJzHQPcAJdAVlhLOZIF4+nbhczKa+DXv013UD+mf8IYkKYyxaCjMgd/mhAD1w27fsyv7QwsTA==}
     engines: {node: '>= 22'}
 
-  '@vercel/oidc@6.0.6':
-    resolution: {integrity: sha512-Uxn9FveR+beFGxi0jVTrmSOLlQOrIzFjMs54Wyu+2ip5W/ZDZ8z2/2kwND8qajDelonwLn6fR3NURKOocl4RvA==}
+  '@vercel/oidc@6.0.7':
+    resolution: {integrity: sha512-PqpMfte/FAuhwsRyXIrhl/kGip2cYNqnBF9FjyxN3ixs5D03vwKMXIenOsRxvY+QtNC1/hyA3honabkqwAmujg==}
     engines: {node: '>= 22'}
 
   '@vitest/coverage-v8@5.1.2':
@@ -4157,8 +4157,8 @@ packages:
     engines: {node: '>=10'}
     hasBin: true
 
-  sentence-splitter@5.1.0:
-    resolution: {integrity: sha512-Zt4F1K7KF3QQQOVgdJ0Of6WYGI9t3aSiGRI6/DpXj1FXvL5wiOobhRbYceDZnNmnuYWfwd4l+wfyLB+nUax5ow==}
+  sentence-splitter@5.1.2:
+    resolution: {integrity: sha512-SYlwb7U6HMSF085c+9/H/oavBk1/ar4T0IeB6CnpjvebSvhF7tnYgc0ual7+CbGLoEpO9Llewta8VSOqYUjDMg==}
 
   serialize-error@7.0.1:
     resolution: {integrity: sha512-8I8TjW5KMOKsZQTvoxjuSIa7foAwPWGOts+6o7sgjz41/qMD9VQHEDxi6PBvK2l0MXUmqZyNpUK+T2tQaaElvw==}
@@ -6436,28 +6436,28 @@ snapshots:
   '@typescript/typescript-win32-x64@7.1.2':
     optional: true
 
-  '@vercel/cli-config@0.6.2':
+  '@vercel/cli-config@0.6.3':
     dependencies:
       xdg-app-paths: 5.1.0
       zod: 4.6.7
 
-  '@vercel/cli-exec@2.0.3':
+  '@vercel/cli-exec@2.0.4':
     dependencies:
       execa: 5.1.1
 
-  '@vercel/connect@3.0.6':
+  '@vercel/connect@3.0.7':
     dependencies:
-      '@vercel/oidc': 6.0.6
+      '@vercel/oidc': 6.0.7
       '@vercel/oidc-verify': 1.0.2
 
   '@vercel/oidc-verify@1.0.2':
     dependencies:
       jose: 5.10.0
 
-  '@vercel/oidc@6.0.6':
+  '@vercel/oidc@6.0.7':
     dependencies:
-      '@vercel/cli-config': 0.6.2
-      '@vercel/cli-exec': 2.0.3
+      '@vercel/cli-config': 0.6.3
+      '@vercel/cli-exec': 2.0.4
 
   '@vitest/coverage-v8@5.1.2(vitest@5.1.2)':
     dependencies:
@@ -8983,7 +8983,7 @@ snapshots:
 
   semver@7.8.6: {}
 
-  sentence-splitter@5.1.0:
+  sentence-splitter@5.1.2:
     dependencies:
       '@textlint/ast-node-types': 15.8.0
 

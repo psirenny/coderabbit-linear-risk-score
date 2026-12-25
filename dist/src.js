@@ -34801,7 +34801,7 @@ function defaultOnError(left, right) {
 		end: right.end
 	}) + ") is still open");
 }
-// node_modules/.pnpm/sentence-splitter@5.1.0/node_modules/sentence-splitter/module/parser/lang/English.js
+// node_modules/.pnpm/sentence-splitter@5.1.2/node_modules/sentence-splitter/module/parser/lang/English.js
 const English = {
 	ABBREVIATIONS: [
 		"Adj.",
@@ -35176,7 +35176,7 @@ const uppercaseLetterPattern = /^\p{Uppercase_Letter}/u;
 const isUppercaseSurrogatePair = (highSurrogate, lowSurrogate) => {
 	return uppercaseLetterPattern.test(String.fromCharCode(highSurrogate, lowSurrogate));
 };
-// node_modules/.pnpm/sentence-splitter@5.1.0/node_modules/sentence-splitter/module/parser/AbbreviationIndex.js
+// node_modules/.pnpm/sentence-splitter@5.1.2/node_modules/sentence-splitter/module/parser/AbbreviationIndex.js
 const FILTER_MASK = 4095;
 /**
 * Hash of a lower-cased ASCII word. Call it for each code unit from `hash = 0`.
@@ -35240,6 +35240,8 @@ const isInAsciiFilter = (asciiFilter, hash) => {
 	return (asciiFilter[bit >> 5] & 1 << (bit & 31)) !== 0;
 };
 const CODE_PERIOD = 46;
+const CODE_OPEN_BRACKET = 91;
+const CODE_CLOSE_BRACKET = 93;
 const CODE_LINE_FEED = 10;
 const result = {
 	tokens: /* @__PURE__ */ new Int32Array(768),
@@ -35271,6 +35273,9 @@ let textLength = 0;
 let table = /* @__PURE__ */ new Uint8Array(0);
 let language;
 let abbreviationIndex;
+let nodes;
+let nodesOffset = 0;
+let nodeCursor = 0;
 /**
 * Pair mark.
 * A separator in a pair is not a separator: I hear "I'm back to home." from radio.
@@ -35332,6 +35337,41 @@ const findPrevWordStart = (index) => {
 	while (i >= 0 && (table[text.charCodeAt(i)] & 1) === 0) i--;
 	return i + 1;
 };
+const isDigit = (code) => code >= 48 && code <= 57;
+const isFootnoteNode = (node) => {
+	const type = node.type;
+	return type === "footnoteReference" || type === "FootnoteReference" || type === "footnote" || type === "Footnote";
+};
+const footnoteNodesEnd = (start) => {
+	if (nodes === void 0) return start;
+	while (nodeCursor > 0 && nodes[nodeCursor - 1].range[1] > start + nodesOffset) nodeCursor--;
+	while (nodeCursor < nodes.length && nodes[nodeCursor].range[1] <= start + nodesOffset) nodeCursor++;
+	let end = start;
+	for (let i = nodeCursor; i < nodes.length; i++) {
+		const node = nodes[i];
+		if (node.range[0] !== end + nodesOffset || !isFootnoteNode(node)) break;
+		end = node.range[1] - nodesOffset;
+	}
+	return end;
+};
+const footnoteEnd = (start) => {
+	const nodesEnd = footnoteNodesEnd(start);
+	if (nodesEnd > start) return nodesEnd;
+	if (text.charCodeAt(start) !== CODE_OPEN_BRACKET || (table[CODE_OPEN_BRACKET] & 16) !== 0 || (table[CODE_CLOSE_BRACKET] & 16) !== 0) return start;
+	let i = start;
+	while (text.charCodeAt(i) === CODE_OPEN_BRACKET) {
+		const digitStart = ++i;
+		while (isDigit(text.charCodeAt(i))) i++;
+		if (i === digitStart || text.charCodeAt(i) !== CODE_CLOSE_BRACKET) return start;
+		i++;
+	}
+	return i >= textLength || (table[text.charCodeAt(i)] & 1) !== 0 ? i : start;
+};
+const isPeriodBoundary = (index) => index + 1 >= textLength || (table[text.charCodeAt(index + 1)] & 1) !== 0 || footnoteEnd(index + 1) > index + 1;
+const wordEndBeforeFootnotes = (start, end) => {
+	for (let i = start + 1; i < end; i++) if (text.charCodeAt(i) === CODE_OPEN_BRACKET && (table[text.charCodeAt(i - 1)] & 16) !== 0 && footnoteEnd(i) >= end) return i;
+	return end;
+};
 /**
 * Return true if the word that starts at `start` ends with one of `.!?`.
 */
@@ -35339,6 +35379,7 @@ const isWordEndWithTerminalAt = (start) => {
 	let end = start;
 	while (end < textLength && (table[text.charCodeAt(end)] & 5) === 0) end++;
 	if (end === start) return false;
+	if (text.charCodeAt(end - 1) === CODE_CLOSE_BRACKET) end = wordEndBeforeFootnotes(start, end);
 	const lastCode = text.charCodeAt(end - 1);
 	return lastCode === CODE_PERIOD || lastCode === 33 || lastCode === 63;
 };
@@ -35370,10 +35411,7 @@ const isMultiPeriodWord = (start, end) => {
 */
 const isNumberPeriodWord = (start, end) => {
 	if (end - start < 2 || text.charCodeAt(end - 1) !== CODE_PERIOD) return false;
-	for (let i = start; i < end - 1; i++) {
-		const code = text.charCodeAt(i);
-		if (code < 48 || code > 57) return false;
-	}
+	for (let i = start; i < end - 1; i++) if (!isDigit(text.charCodeAt(i))) return false;
 	return true;
 };
 /**
@@ -35403,15 +35441,20 @@ const findAbbreviationEnd = (start) => {
 		hash = Math.imul(hash, 31) + (code >= 65 && code <= 90 ? code + 32 : code) | 0;
 		end++;
 	}
-	if (isMultiPeriodWord(start, end) && !isCapitalizedWordAt(end + 1)) return end;
+	const nextWord = end + 1;
+	if (text.charCodeAt(end - 1) === CODE_CLOSE_BRACKET) {
+		end = wordEndBeforeFootnotes(start, end);
+		isAsciiWord = false;
+	}
+	if (isMultiPeriodWord(start, end) && !isCapitalizedWordAt(nextWord)) return end;
 	if (abbreviationIndex === void 0) abbreviationIndex = getAbbreviationIndex(language);
 	const flags = isAsciiWord && !isInAsciiFilter(abbreviationIndex.asciiFilter, hash) ? 0 : abbreviationIndex.words.get(text.slice(start, end).toLowerCase()) ?? 0;
 	if ((flags & 3) !== 0) return end;
-	if (isNumberPeriodWord(start, end)) return isLineStart(start) || isWordEndWithTerminalAt(findPrevWordStart(start)) || !isCapitalizedWordAt(end + 1) ? end : -1;
+	if (isNumberPeriodWord(start, end)) return isLineStart(start) || isWordEndWithTerminalAt(findPrevWordStart(start)) || !isCapitalizedWordAt(nextWord) ? end : -1;
 	const isMatched = (flags & 4) !== 0;
 	const isUppercasePeriod = isUppercasePeriodWord(start, end);
 	if (!isMatched && !isUppercasePeriod) return -1;
-	const isNextWordCapitalized = isCapitalizedWordAt(end + 1);
+	const isNextWordCapitalized = isCapitalizedWordAt(nextWord);
 	if (isUppercasePeriod && isNextWordCapitalized && isCapitalizedWordAt(findPrevWordStart(start))) return end;
 	if (isMatched && !isNextWordCapitalized) return end;
 	return -1;
@@ -35447,13 +35490,22 @@ const scan = (inputText, characterTable, inputLanguage, children, startOffset = 
 	openedPairMarkLength = 0;
 	const isNodeMode = children !== void 0;
 	const isOrdered = isNodeMode && isOrderedChildren(children);
+	nodes = isOrdered && children.some(isFootnoteNode) ? children : void 0;
+	nodesOffset = startOffset;
+	nodeCursor = 0;
 	let childIndex = 0;
 	let index = isNodeMode && children.length > 0 ? children[0].range[0] - startOffset : 0;
 	let abbreviationEnd = 0;
 	let isSentenceOpened = false;
+	let closeAfter = textLength;
 	if (!(index >= 0)) return result;
 	while (index < textLength) {
-		let limit = textLength;
+		if (index >= closeAfter) {
+			emit(5, index, result.pairMarkLength);
+			isSentenceOpened = false;
+			closeAfter = textLength;
+		}
+		let limit = closeAfter;
 		if (isNodeMode) {
 			const offset = index + startOffset;
 			let node;
@@ -35468,7 +35520,13 @@ const scan = (inputText, characterTable, inputLanguage, children, startOffset = 
 					break;
 				}
 			}
-			if (node === void 0) break;
+			if (node === void 0) {
+				if (isOrdered && childIndex < children.length) {
+					index = children[childIndex].range[0] - startOffset;
+					continue;
+				}
+				break;
+			}
 			if (node.type !== "Str") {
 				if (!isSentenceOpened && node.type !== "Break") {
 					emit(4, 0, 0);
@@ -35486,14 +35544,14 @@ const scan = (inputText, characterTable, inputLanguage, children, startOffset = 
 		let flags = table[code];
 		if ((flags & 3) === 1) {
 			index++;
-			while (index < textLength && (table[text.charCodeAt(index)] & 3) === 1) index++;
+			while (index < limit && (table[text.charCodeAt(index)] & 3) === 1) index++;
 			emit(1, start, index);
 			continue;
 		}
-		const isSeparator = (flags & 16) !== 0 && openedPairMarkLength === 0 && index >= abbreviationEnd && (code !== CODE_PERIOD || index + 1 >= textLength || (table[text.charCodeAt(index + 1)] & 1) !== 0);
+		const isSeparator = (flags & 16) !== 0 && openedPairMarkLength === 0 && index >= abbreviationEnd && (code !== CODE_PERIOD || isPeriodBoundary(index));
 		if ((flags & 2) !== 0 && !(isNodeMode && isSeparator)) {
 			index++;
-			while (index < textLength && (table[text.charCodeAt(index)] & 2) !== 0) index++;
+			while (index < limit && (table[text.charCodeAt(index)] & 2) !== 0) index++;
 			emit(1, start, index);
 			continue;
 		}
@@ -35502,12 +35560,26 @@ const scan = (inputText, characterTable, inputLanguage, children, startOffset = 
 			do {
 				if ((flags & 1) === 0) isWhiteSpaceOnly = false;
 				index++;
-				if (index >= textLength) break;
+				if (index >= limit) {
+					if (!isOrdered || index >= closeAfter) break;
+					const offset = index + startOffset;
+					while (childIndex < children.length && children[childIndex].range[1] <= offset) childIndex++;
+					const next = children[childIndex];
+					if (next?.type !== "Str" || next.range[0] !== offset) break;
+					limit = Math.min(next.range[1] - startOffset, closeAfter);
+				}
 				code = text.charCodeAt(index);
 				flags = table[code];
-			} while ((flags & 16) !== 0 && (code !== CODE_PERIOD || index + 1 >= textLength || (table[text.charCodeAt(index + 1)] & 1) !== 0));
+			} while ((flags & 16) !== 0 && (code !== CODE_PERIOD || isPeriodBoundary(index)));
 			if (!isWhiteSpaceOnly) emit(2, start, index);
 			if (isSentenceOpened) {
+				if (!isWhiteSpaceOnly) {
+					const end = footnoteEnd(index);
+					if (end > index) {
+						closeAfter = end;
+						continue;
+					}
+				}
 				emit(5, index, result.pairMarkLength);
 				isSentenceOpened = false;
 			}
@@ -35533,7 +35605,7 @@ const scan = (inputText, characterTable, inputLanguage, children, startOffset = 
 			flags = table[code];
 			if ((flags & 18) !== 0) {
 				if ((flags & 2) !== 0) break;
-				if (openedPairMarkLength === 0 && index >= abbreviationEnd && (code !== CODE_PERIOD || index + 1 >= textLength || (table[text.charCodeAt(index + 1)] & 1) !== 0)) break;
+				if (openedPairMarkLength === 0 && index >= abbreviationEnd && (code !== CODE_PERIOD || isPeriodBoundary(index))) break;
 			}
 		}
 		emit(0, start, index);
@@ -35542,7 +35614,7 @@ const scan = (inputText, characterTable, inputLanguage, children, startOffset = 
 	if (isSentenceOpened) emit(5, index, result.pairMarkLength);
 	return result;
 };
-// node_modules/.pnpm/sentence-splitter@5.1.0/node_modules/sentence-splitter/module/parser/builder.js
+// node_modules/.pnpm/sentence-splitter@5.1.2/node_modules/sentence-splitter/module/parser/builder.js
 const NODE_TYPES = [
 	"Str",
 	"WhiteSpace",
@@ -35685,7 +35757,7 @@ const build = (scanned, text, children, startOffset, startLine, startColumn, fir
 	}
 	return results;
 };
-// node_modules/.pnpm/sentence-splitter@5.1.0/node_modules/sentence-splitter/module/sentence-splitter.js
+// node_modules/.pnpm/sentence-splitter@5.1.2/node_modules/sentence-splitter/module/sentence-splitter.js
 const DefaultSentenceSplitterOptions = { separatorCharacters: [
 	".",
 	"\uFF0E",
