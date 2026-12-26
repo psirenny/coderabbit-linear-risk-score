@@ -1,5 +1,44 @@
 # coderabbit-linear-risk-score
 
+## 1.3.3
+
+### Patch Changes
+
+- [#46](https://github.com/psirenny/coderabbit-linear-risk-score/pull/46)
+  [`ceac32b`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/ceac32bece2ca3889865ee1aee5391d57e41a1fc)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated [oxfmt](https://github.com/oxc-project/oxc)
+  from `0.83.0` to `0.84.0`.
+
+- [#49](https://github.com/psirenny/coderabbit-linear-risk-score/pull/49)
+  [`849c772`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/849c77287a343cd4a1891d3f19becc6dab34755e)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [renovate](https://github.com/renovatebot/renovate) from `45.47.6` to `45.49.5`.
+
+- [#46](https://github.com/psirenny/coderabbit-linear-risk-score/pull/46)
+  [`ceac32b`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/ceac32bece2ca3889865ee1aee5391d57e41a1fc)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [miniflare](https://github.com/cloudflare/workers-sdk) from `5.20261217.0` to `5.20261217.1`.
+
+- [#48](https://github.com/psirenny/coderabbit-linear-risk-score/pull/48)
+  [`0957add`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/0957addd15fd69a2f1491fad1daa843fca3bc2c5)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [sentence-splitter](https://github.com/textlint-rule/sentence-splitter) from `5.1.0` to `5.1.2`.
+
+- [#46](https://github.com/psirenny/coderabbit-linear-risk-score/pull/46)
+  [`ceac32b`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/ceac32bece2ca3889865ee1aee5391d57e41a1fc)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated [oxlint](https://github.com/oxc-project/oxc)
+  from `1.98.0` to `1.99.0`.
+
+- [#46](https://github.com/psirenny/coderabbit-linear-risk-score/pull/46)
+  [`ceac32b`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/ceac32bece2ca3889865ee1aee5391d57e41a1fc)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [renovate](https://github.com/renovatebot/renovate) from `45.45.3` to `45.47.6`.
+
+- [#48](https://github.com/psirenny/coderabbit-linear-risk-score/pull/48)
+  [`0957add`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/0957addd15fd69a2f1491fad1daa843fca3bc2c5)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [@vercel/connect](https://github.com/vercel/vercel) from `3.0.6` to `3.0.7`.
+
 ## 1.3.2
 
 ### Patch Changes
