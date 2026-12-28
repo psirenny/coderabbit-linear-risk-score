@@ -1,5 +1,46 @@
 # coderabbit-linear-risk-score
 
+## 1.4.0
+
+### Minor Changes
+
+- [#57](https://github.com/psirenny/coderabbit-linear-risk-score/pull/57)
+  [`e408444`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/e408444de124af45043a5189b24d238b6cdc264a)
+  Thanks [@psirenny](https://github.com/psirenny)! - Show CodeRabbit’s Merge Risk level and the Linear Risk Score level
+  it was synced to in the comment.
+
+### Patch Changes
+
+- [#55](https://github.com/psirenny/coderabbit-linear-risk-score/pull/55)
+  [`23ba9a2`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/23ba9a2bd4722a48888ee536f2a602303f44cdf7)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [actions/setup-node](https://github.com/actions/setup-node) from `v7.1.0` to `v7.2.0`.
+
+- [#52](https://github.com/psirenny/coderabbit-linear-risk-score/pull/52)
+  [`13d3157`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/13d3157409f414fd57a0b5eec6cf700dbf09ce4a)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated [vite](https://github.com/vitejs/vite) from
+  `8.4.5` to `8.4.6`.
+
+- [#52](https://github.com/psirenny/coderabbit-linear-risk-score/pull/52)
+  [`13d3157`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/13d3157409f414fd57a0b5eec6cf700dbf09ce4a)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [renovate](https://github.com/renovatebot/renovate) from `45.50.1` to `45.51.3`.
+
+- [#52](https://github.com/psirenny/coderabbit-linear-risk-score/pull/52)
+  [`13d3157`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/13d3157409f414fd57a0b5eec6cf700dbf09ce4a)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated [pnpm](https://github.com/pnpm/pnpm) from
+  `12.30.1` to `12.31.0`.
+
+- [#52](https://github.com/psirenny/coderabbit-linear-risk-score/pull/52)
+  [`13d3157`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/13d3157409f414fd57a0b5eec6cf700dbf09ce4a)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [renovate-changesets](https://github.com/psirenny/renovate-changesets) from `1.1.2` to `1.1.3`.
+
+- [#55](https://github.com/psirenny/coderabbit-linear-risk-score/pull/55)
+  [`23ba9a2`](https://github.com/psirenny/coderabbit-linear-risk-score/commit/23ba9a2bd4722a48888ee536f2a602303f44cdf7)
+  Thanks [@psirenny-bot](https://github.com/apps/psirenny-bot)! - Updated
+  [renovate](https://github.com/renovatebot/renovate) from `45.51.3` to `45.53.0`.
+
 ## 1.3.3
 
 ### Patch Changes
