@@ -4,6 +4,7 @@ engine:
   id: claude
   version: latest
   cooldown: 3
+  model: opus
   auth:
     type: github-oidc
     provider: anthropic
