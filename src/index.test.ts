@@ -32,11 +32,13 @@ const mergeRiskCoverageText = `<!-- final_review_risk_coverage:{"coveredCommitId
 const createLinearExtensionText = (level: 1 | 2 | 3 | 4): string =>
   `<!-- linear:extension {"plugins":[{"explanations":[],"level":${level},"plugin":"riskScore","sha":"${gitCommitSha}"}],"version":1} -->`;
 
-const linearRiskScoreText =
-  "Synced CodeRabbit’s Merge Risk assessment to Linear’s [Risk Score](https://linear.review/octo/repo/pull/1).";
+const linearRiskScoreTexts = {
+  1: "Synced CodeRabbit’s Merge Risk (Low) to Linear’s [Risk Score](https://linear.review/octo/repo/pull/1) (Low).",
+  2: "Synced CodeRabbit’s Merge Risk (Moderate) to Linear’s [Risk Score](https://linear.review/octo/repo/pull/1) (Typical).",
+};
 
-const createLinearRiskScoreComment = (level: 1 | 2 | 3 | 4): string =>
-  `${createLinearExtensionText(level)}\n${linearRiskScoreText}`;
+const createLinearRiskScoreComment = (level: 1 | 2): string =>
+  `${createLinearExtensionText(level)}\n${linearRiskScoreTexts[level]}`;
 
 const createCodeRabbitSection = (content: string): string =>
   `<!-- final_review_risk_start -->\n${content}\n<!-- final_review_risk_end -->`;
@@ -486,7 +488,7 @@ describe("GitHub", () => {
       expect(actual).toStrictEqual(
         [
           "Posted Linear Risk Level 1 for CodeRabbit’s Minimal Merge Risk.",
-          "Linear Risk Level 1 for CodeRabbit’s Low Merge Risk was already posted.",
+          "Updated to Linear Risk Level 1 for CodeRabbit’s Low Merge Risk.",
           "Updated to Linear Risk Level 2 for CodeRabbit’s Moderate Merge Risk.",
           "Updated to Linear Risk Level 3 for CodeRabbit’s High Merge Risk.",
           "Updated to Linear Risk Level 4 for CodeRabbit’s Critical Merge Risk.",
@@ -508,6 +510,12 @@ describe("GitHub", () => {
         ["Posted Linear Risk Level 4 for CodeRabbit’s Low Merge Risk."],
         ["Posted Linear Risk Level 4 for CodeRabbit’s Low Merge Risk."],
       ]);
+
+      const comments = await otherComments();
+      const expected =
+        "Synced CodeRabbit’s Merge Risk (Low) to Linear’s [Risk Score](https://linear.review/octo/repo/pull/1) (Very high).";
+
+      expect(comments.map(({ body }) => body?.split("\n").at(-1))).toStrictEqual([expected, expected]);
     });
 
     it("Keeps the action’s and the app’s comments separate", async () => {
@@ -557,7 +565,7 @@ describe("GitHub", () => {
 
         expect(actual).toStrictEqual([
           {
-            body: `<!-- linear:extension {"plugins":[{"explanations":["A retry now writes --\\u003E into the page."],"level":1,"plugin":"riskScore","sha":"${gitCommitSha}"}],"version":1} -->\n${linearRiskScoreText}`,
+            body: `<!-- linear:extension {"plugins":[{"explanations":["A retry now writes --\\u003E into the page."],"level":1,"plugin":"riskScore","sha":"${gitCommitSha}"}],"version":1} -->\n${linearRiskScoreTexts[1]}`,
             login: "github-actions[bot]",
           },
         ]);

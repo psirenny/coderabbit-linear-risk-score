@@ -41069,6 +41069,13 @@ const defaultLinearRiskScoreLevels = {
 	Minimal: 1,
 	Moderate: 2
 };
+/** Linear Risk Score level display names. */
+const linearRiskScoreLevelNames = {
+	1: "Low",
+	2: "Typical",
+	3: "High",
+	4: "Very high"
+};
 /**
 * The fields `run` reads from an `issue_comment` event’s payload, which GitHub sends to a workflow or to a GitHub App’s
 * webhook.
@@ -41167,14 +41174,13 @@ const run = async ({ getAuthor, levels, octokit, payload }) => {
 		per_page: 100
 	});
 	const linearRiskScore = convertToLinearRiskScore(codeRabbitMergeRisk, levels);
-	const commentBodyHidden = `<!-- linear:extension ${JSON.stringify({
+	const commentBody = `${`<!-- linear:extension ${JSON.stringify({
 		plugins: [linearRiskScore],
 		version: 1
-	}).replaceAll(">", String.raw`\u003E`)} -->`;
-	const commentBody = `${commentBodyHidden}\n${`Synced CodeRabbit\u2019s Merge Risk assessment to Linear\u2019s [Risk Score](https://linear.review/${repository.owner}/${repository.repo}/pull/${payload.issue.number}).`}`;
+	}).replaceAll(">", String.raw`\u003E`)} -->`}\n${`Synced CodeRabbit\u2019s Merge Risk (${codeRabbitMergeRisk.level}) to Linear\u2019s [Risk Score](https://linear.review/${repository.owner}/${repository.repo}/pull/${payload.issue.number}) (${linearRiskScoreLevelNames[linearRiskScore.level]}).`}`;
 	const currentComment = commentList.find((listedComment) => listedComment.user?.login === author && listedComment.body?.startsWith("<!-- linear:extension ") === true && listedComment.body.includes(`"plugin":"riskScore"`));
 	const description = `Linear Risk Level ${linearRiskScore.level} for CodeRabbit\u2019s ${codeRabbitMergeRisk.level} Merge Risk`;
-	if (currentComment?.body?.startsWith(commentBodyHidden) === true) {
+	if (currentComment?.body === commentBody) {
 		info(`${description} was already posted.`);
 		return;
 	}

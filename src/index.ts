@@ -49,6 +49,14 @@ export const defaultLinearRiskScoreLevels: CodeRabbitMergeRiskLevelToLinearRiskS
   Moderate: 2,
 };
 
+/** Linear Risk Score level display names. */
+const linearRiskScoreLevelNames: Readonly<Record<LinearRiskScore["level"], string>> = {
+  1: "Low",
+  2: "Typical",
+  3: "High",
+  4: "Very high",
+};
+
 /**
  * The fields `run` reads from an `issue_comment` event’s payload, which GitHub sends to a workflow or to a GitHub App’s
  * webhook.
@@ -201,7 +209,7 @@ export const run = async ({
 
   // Escaping `>` keeps a `-->` in CodeRabbit’s text from ending the HTML comment early.
   const commentBodyHidden = `<!-- linear:extension ${JSON.stringify({ plugins: [linearRiskScore], version: 1 }).replaceAll(">", String.raw`\u003E`)} -->`;
-  const commentBodyVisible = `Synced CodeRabbit’s Merge Risk assessment to Linear’s [Risk Score](https://linear.review/${repository.owner}/${repository.repo}/pull/${payload.issue.number}).`;
+  const commentBodyVisible = `Synced CodeRabbit’s Merge Risk (${codeRabbitMergeRisk.level}) to Linear’s [Risk Score](https://linear.review/${repository.owner}/${repository.repo}/pull/${payload.issue.number}) (${linearRiskScoreLevelNames[linearRiskScore.level]}).`;
   const commentBody = `${commentBodyHidden}\n${commentBodyVisible}`;
 
   const currentComment = commentList.find(
@@ -213,7 +221,7 @@ export const run = async ({
 
   const description = `Linear Risk Level ${linearRiskScore.level} for CodeRabbit’s ${codeRabbitMergeRisk.level} Merge Risk`;
 
-  if (currentComment?.body?.startsWith(commentBodyHidden) === true) {
+  if (currentComment?.body === commentBody) {
     info(`${description} was already posted.`);
     return;
   }
