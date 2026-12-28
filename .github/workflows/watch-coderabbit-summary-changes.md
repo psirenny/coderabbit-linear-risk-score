@@ -2,7 +2,8 @@
 description: Every month, check that the action still reads CodeRabbit’s summary comments, and fix it if not.
 engine:
   id: claude
-  model: claude-opus-5-5
+  version: latest
+  cooldown: 3
   auth:
     type: github-oidc
     provider: anthropic

@@ -11,9 +11,13 @@
     "abandonments:recommended"
   ],
   "gitAuthor": "psirenny-bot[bot] <328334403+psirenny-bot[bot]@users.noreply.github.com>",
+  "github-actions": {
+    "managerFilePatterns": ["/^\\.github/workflows/.+\\.md$/"]
+  },
   "gitIgnoredAuthors": ["328334403+psirenny-bot[bot]@users.noreply.github.com"],
   "ignorePresets": [":dependencyDashboard", "group:monorepos", "group:recommended"],
   "labels": ["Maintenance"],
+  "minimumReleaseAge": "3 days",
   "packageRules": [
     {
       "description": "Update Changesets together.",
@@ -58,6 +62,7 @@
     "commands": [
       "pnpm install --frozen-lockfile --ignore-scripts",
       "pnpm renovate-changesets",
+      "pnpm run compile-all",
       "pnpm run oxfmt:fix",
       "pnpm run build"
     ],
