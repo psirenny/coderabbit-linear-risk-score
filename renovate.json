@@ -16,7 +16,7 @@
   },
   "gitIgnoredAuthors": ["328334403+psirenny-bot[bot]@users.noreply.github.com"],
   "ignorePresets": [":dependencyDashboard", "group:monorepos", "group:recommended"],
-  "labels": ["Maintenance"],
+  "labels": ["Maintenance", "Update"],
   "minimumReleaseAge": "3 days",
   "packageRules": [
     {
