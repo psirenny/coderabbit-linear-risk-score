@@ -202,7 +202,7 @@ importers:
         version: 0.13.11(typescript@7.1.2)(zod@4.6.7)
       '@vercel/connect':
         specifier: ^3.0.0
-        version: 3.0.8
+        version: 3.0.9
       cli-truncate:
         specifier: ^6.2.0
         version: 6.2.1
@@ -1947,15 +1947,15 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@vercel/cli-config@0.6.4':
-    resolution: {integrity: sha512-uzzTXQs08K3hrLRXQyk1d2D/5vc8+X4huEpi+p1q4kOka815Cruj2cuaQYeRqTOoxGSU6Vyzl7qTgEWq160g/Q==}
+  '@vercel/cli-config@0.6.5':
+    resolution: {integrity: sha512-GS0Mln18EqcFyjwAJwIG7CE82KdPciv14o8Pp0n0PABBJUEpOrYhA7epVo2i6nIYM5kTnNmxga6gVQgNiXrUGQ==}
 
   '@vercel/cli-exec@2.0.4':
     resolution: {integrity: sha512-Fxduw9HQo3egHqXGwLKhHLFJDFpAyAqaCRVMo8X5iCqgeMvX6YUYVhXz9pelvGlnFi/izO0x8Bh8NyvBt3/qDw==}
     engines: {node: '>= 22'}
 
-  '@vercel/connect@3.0.8':
-    resolution: {integrity: sha512-/Jnuo2sZA26hRKgtpOEkvEWdpwJRVNIPCJzbf1kF6o6Iu8KXcd7eKWmrhwKGYTue6y3oUb5PenRnvGSSB1pu7Q==}
+  '@vercel/connect@3.0.9':
+    resolution: {integrity: sha512-zCNed+YOgJCAgZCwvq+58+yDMmvHTVsC7INHZN08xMnkqxQHZ8MD61w/tWUGXnNHCJz/0eG3/ekndJhtPaZKxg==}
     engines: {node: '>= 22'}
     peerDependencies:
       '@ai-sdk/mcp': ^1 || ^2
@@ -1985,8 +1985,8 @@ packages:
     resolution: {integrity: sha512-Rwws1yZjVQvDpVJzHQPcAJdAVlhLOZIF4+nbhczKa+DXv013UD+mf8IYkKYyxaCjMgd/mhAD1w27fsyv7QwsTA==}
     engines: {node: '>= 22'}
 
-  '@vercel/oidc@6.0.8':
-    resolution: {integrity: sha512-bP/o0Uv2viZ8hy9sz+aRDszVC49Jr9Z1gGfpBuRLCJSmXVHuXa2GOE1R+zgHjw9NTEd0KwFm6GPK7KXEdWitCg==}
+  '@vercel/oidc@6.0.9':
+    resolution: {integrity: sha512-WbU6r7cwL5ZV75lRgZnUzNyF3tsFdBdWQ6+Hr/AMwEzElwEurwSJxEGPsxj4ANWsl+Qj8ag2f5Fhs65onN9NVw==}
     engines: {node: '>= 22'}
 
   '@vitest/coverage-v8@5.1.2':
@@ -6361,7 +6361,7 @@ snapshots:
   '@typescript/typescript-win32-x64@7.1.2':
     optional: true
 
-  '@vercel/cli-config@0.6.4':
+  '@vercel/cli-config@0.6.5':
     dependencies:
       xdg-app-paths: 5.1.0
       zod: 4.6.7
@@ -6370,18 +6370,18 @@ snapshots:
     dependencies:
       execa: 5.1.1
 
-  '@vercel/connect@3.0.8':
+  '@vercel/connect@3.0.9':
     dependencies:
-      '@vercel/oidc': 6.0.8
+      '@vercel/oidc': 6.0.9
       '@vercel/oidc-verify': 1.0.2
 
   '@vercel/oidc-verify@1.0.2':
     dependencies:
       jose: 5.10.0
 
-  '@vercel/oidc@6.0.8':
+  '@vercel/oidc@6.0.9':
     dependencies:
-      '@vercel/cli-config': 0.6.4
+      '@vercel/cli-config': 0.6.5
       '@vercel/cli-exec': 2.0.4
 
   '@vitest/coverage-v8@5.1.2(vitest@5.1.2)':
